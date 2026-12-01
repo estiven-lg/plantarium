@@ -7,4 +7,5 @@ public interface IFruitService
     Task<FruitResponseDto> CreateAsync(CreateFruitDto dto);
     Task<FruitResponseDto?> UpdateAsync(Guid id, UpdateFruitDto dto);
     Task DeleteAsync(Guid id);
+    
 }

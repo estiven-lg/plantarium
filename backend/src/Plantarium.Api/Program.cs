@@ -5,6 +5,8 @@ using Plantarium.Modules.Seeds.Extensions;
 using Plantarium.Modules.Plants.Infrastructure.Persistence;
 using Plantarium.Modules.Fruits.Infrastructure.Persistence;
 using Plantarium.Modules.Seeds.Infrastructure.Persistence;
+using Plantarium.Modules.Shared.Extensions;
+using Plantarium.Api.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -38,10 +40,15 @@ builder.Services.AddDbContext<FruitDbContext>(options =>
 builder.Services.AddDbContext<SeedDbContext>(options =>
     options.UseNpgsql(connectionString));
 
+// middlewares
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
+
 // Application Services
 builder.Services.AddPlantsModule();
 builder.Services.AddFruitsModule();
 builder.Services.AddSeedsModule();
+builder.Services.AddSharedModule();
 
 var app = builder.Build();
 
@@ -53,6 +60,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
     app.UseCors("allowDev");
 }
+
+app.UseExceptionHandler();
 
 app.UseHttpsRedirection();
 

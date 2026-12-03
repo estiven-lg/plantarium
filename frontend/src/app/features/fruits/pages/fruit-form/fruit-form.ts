@@ -100,6 +100,7 @@ export class FruitForm implements OnInit {
         scientificName: formValues.scientificName,
         description: formValues.description,
         price: formValues.price,
+        stock: formValues.stock,
         imageUrl: formValues.imageUrl,
       });
     } else {

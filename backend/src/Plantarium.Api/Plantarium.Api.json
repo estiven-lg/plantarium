@@ -546,6 +546,10 @@
             "type": "number",
             "format": "double"
           },
+          "stock": {
+            "type": "integer",
+            "format": "int32"
+          },
           "imageUrl": {
             "type": "string",
             "nullable": true

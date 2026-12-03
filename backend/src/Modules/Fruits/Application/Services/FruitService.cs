@@ -21,6 +21,7 @@ public class FruitService : IFruitService
             scientificName: dto.ScientificName,
             description: dto.Description,
             price: dto.Price,
+            stock: dto.Stock,
             imageUrl: dto.ImageUrl
         );
 

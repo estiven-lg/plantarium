@@ -10,4 +10,6 @@ export interface UpdatePlantDto {
   price?: number | null;
   /** @nullable */
   stock?: number | null;
+  /** @nullable */
+  imageUrl?: string | null;
 }

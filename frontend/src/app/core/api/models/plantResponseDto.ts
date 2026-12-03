@@ -16,4 +16,6 @@ export interface PlantResponseDto {
   price?: number;
   stock?: number;
   createdAt?: string;
+  /** @nullable */
+  imageUrl?: string | null;
 }

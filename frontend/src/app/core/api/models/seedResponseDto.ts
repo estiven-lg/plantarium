@@ -11,6 +11,8 @@ export interface SeedResponseDto {
   name?: string | null;
   /** @nullable */
   description?: string | null;
+  /** @nullable */
+  imageUrl?: string | null;
   createdAt?: string;
   updatedAt?: string;
 }

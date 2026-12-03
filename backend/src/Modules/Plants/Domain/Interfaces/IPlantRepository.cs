@@ -1,6 +1,7 @@
 using Plantarium.Modules.Plants.Domain.Entities;
 
 namespace Plantarium.Modules.Plants.Domain.Interfaces;
+
 public interface IPlantRepository
 {
     Task<List<Plant>> GetAllAsync();

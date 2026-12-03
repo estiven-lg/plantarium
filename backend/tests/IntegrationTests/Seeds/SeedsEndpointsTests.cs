@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+
 using Plantarium.Modules.Seeds.Application.DTOs;
 
 namespace IntegrationTests.Seeds;

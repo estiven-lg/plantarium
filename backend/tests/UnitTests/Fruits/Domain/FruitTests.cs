@@ -1,4 +1,5 @@
 using Plantarium.Modules.Fruits.Domain.Entities;
+
 using Xunit;
 
 namespace Plantarium.UnitTests.Fruits.Domain;

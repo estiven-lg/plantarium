@@ -4,10 +4,13 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+
 using Plantarium.Modules.Fruits.Infrastructure.Persistence;
 using Plantarium.Modules.Plants.Infrastructure.Persistence;
 using Plantarium.Modules.Seeds.Infrastructure.Persistence;
+
 using Testcontainers.PostgreSql;
+
 using Xunit;
 
 namespace IntegrationTests;

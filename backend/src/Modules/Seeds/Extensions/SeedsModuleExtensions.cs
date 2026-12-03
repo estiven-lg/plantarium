@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+
 using Plantarium.Modules.Seeds.Application.Interfaces;
 using Plantarium.Modules.Seeds.Application.Services;
 using Plantarium.Modules.Seeds.Domain.Interfaces;

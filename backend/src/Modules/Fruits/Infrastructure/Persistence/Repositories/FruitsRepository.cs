@@ -1,5 +1,6 @@
 
 using Microsoft.EntityFrameworkCore;
+
 using Plantarium.Modules.Fruits.Domain.Entities;
 using Plantarium.Modules.Fruits.Domain.Interfaces;
 using Plantarium.Modules.Fruits.Infrastructure.Persistence;
@@ -46,7 +47,7 @@ public class FruitRepository : IFruitRepository
             await _context.SaveChangesAsync();
         }
     }
-    
+
     public void Delete(Fruit fruit)
     {
         _context.Fruits.Remove(fruit);

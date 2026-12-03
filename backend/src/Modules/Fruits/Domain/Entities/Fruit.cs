@@ -2,15 +2,15 @@ namespace Plantarium.Modules.Fruits.Domain.Entities;
 
 public class Fruit
 {
-    public Fruit(string name, string scientificName, string description, decimal price, string? imageUrl = null)
+    public Fruit(string name, string scientificName, string description, decimal price, int stock, string? imageUrl = null)
     {
         Id = Guid.NewGuid();
         Name = name;
         ScientificName = scientificName;
         Description = description;
         Price = price;
+        Stock = stock;
         CreatedAt = DateTime.UtcNow;
-        Stock = 0;
         ImageUrl = imageUrl;
     }
 

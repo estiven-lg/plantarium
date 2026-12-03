@@ -3,6 +3,8 @@ using Plantarium.Modules.Plants.Domain.Entities;
 using Plantarium.Modules.Plants.Domain.Interfaces;
 using Plantarium.Modules.Plants.Infrastructure.Persistence;
 
+namespace Plantarium.Modules.Plants.Infrastructure.Persistence.Repositories;
+
 public class PlantRepository : IPlantRepository
 {
     private readonly PlantDbContext _context;

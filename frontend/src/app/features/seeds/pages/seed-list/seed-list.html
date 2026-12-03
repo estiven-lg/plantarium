@@ -2,25 +2,25 @@
   <app-seed-list-header />
   <!-- Estado de carga -->
   @if (isLoading()) {
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-    <!-- Generamos 6 tarjetas skeleton mientras responde la API -->
-    @for (item of [1, 2, 3, 4, 5, 6]; track item) {
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <!-- Generamos 6 tarjetas skeleton mientras responde la API -->
+      @for (item of [1, 2, 3, 4, 5, 6]; track item) {
         <app-seed-card-skeleton />
-    }
-  </div>
+      }
+    </div>
   } @else if (errorMessage()) {
     <!-- Estado de error -->
-    <div class="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-500">
+    <div class="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-red-500">
       {{ errorMessage() }}
     </div>
   } @else {
     <!-- Listado exitoso -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
       @for (seed of seeds(); track seed.id) {
         <app-seed-card [seed]="seed" />
       } @empty {
         <div
-          class="col-span-full p-8 text-center bg-surface rounded-xl border border-dashed border-primary/30"
+          class="bg-surface border-primary/30 col-span-full rounded-xl border border-dashed p-8 text-center"
         >
           <p class="opacity-75">Aún no tienes semillas registradas.</p>
         </div>

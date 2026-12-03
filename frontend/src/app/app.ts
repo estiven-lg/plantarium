@@ -11,5 +11,3 @@ import { ToastContainer } from '@shared/components/toast-container/toast-contain
 export class App {
   protected readonly title = signal('plantarium');
 }
-
-

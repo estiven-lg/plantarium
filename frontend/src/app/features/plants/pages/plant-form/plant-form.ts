@@ -18,8 +18,8 @@ import { ImagePreview } from '@shared/components/image-preview/image-preview';
     LucideAngularModule,
     PlantFormSkeleton,
     PlantDeleteModal,
-    ImagePreview
-],
+    ImagePreview,
+  ],
   templateUrl: './plant-form.html',
 })
 export class PlantForm implements OnInit {
@@ -36,7 +36,7 @@ export class PlantForm implements OnInit {
   isMobile = this.breakpointService.isMobile;
   showDeleteModal = signal<boolean>(false);
   isDeleting = signal<boolean>(false);
-  previewImageUrl = signal<string|null>(null);
+  previewImageUrl = signal<string | null>(null);
 
   id = input.required<string>();
   isSubmitting = signal<boolean>(false);

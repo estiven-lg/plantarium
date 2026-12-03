@@ -4,21 +4,21 @@
   <form
     [formGroup]="form"
     (ngSubmit)="onSubmit()"
-    class="w-full h-full flex flex-col space-y-5 bg-surface p-6 rounded-xl border border-primary/20"
+    class="bg-surface border-primary/20 flex h-full w-full flex-col space-y-5 rounded-xl border p-6"
   >
     <div class="flex items-center justify-between gap-3">
       <a
         routerLink="/fruits"
         aria-label="Regresar al menú principal"
-        class="gap-3 p-2 rounded-lg text-primary hover:bg-primary/10 transition-colors flex items-center justify-center"
+        class="text-primary hover:bg-primary/10 flex items-center justify-center gap-3 rounded-lg p-2 transition-colors"
       >
-        <lucide-icon [img]="arrowLeftIcon" class="w-5 h-5"></lucide-icon>
+        <lucide-icon [img]="arrowLeftIcon" class="h-5 w-5"></lucide-icon>
         @if (!isMobile()) {
-          <h2 class="text-xl font-bold text-primary">Frutas</h2>
+          <h2 class="text-primary text-xl font-bold">Frutas</h2>
         }
       </a>
       <div class="flex items-center gap-2">
-        <lucide-icon [img]="fruitIcon" class="w-6 h-6 text-primary/50" />
+        <lucide-icon [img]="fruitIcon" class="text-primary/50 h-6 w-6" />
       </div>
     </div>
 
@@ -31,7 +31,7 @@
         formControlName="name"
         placeholder="Ej. Manzana Roja"
         [readonly]="id() !== 'new'"
-        class="text-secondary-light w-full px-3 py-2 rounded-lg bg-background border border-primary/30 focus:outline-none focus:border-primary disabled:opacity-50 read-only:opacity-60"
+        class="text-secondary-light bg-background border-primary/30 focus:border-primary w-full rounded-lg border px-3 py-2 read-only:opacity-60 focus:outline-none disabled:opacity-50"
       />
 
       <!-- Mensajes de validación reactivos -->
@@ -57,7 +57,7 @@
         formControlName="scientificName"
         placeholder="Ej. Malus domestica"
         [readonly]="id() !== 'new'"
-        class="text-secondary-light w-full px-3 py-2 rounded-lg bg-background border border-primary/30 focus:outline-none focus:border-primary disabled:opacity-50 read-only:opacity-60"
+        class="text-secondary-light bg-background border-primary/30 focus:border-primary w-full rounded-lg border px-3 py-2 read-only:opacity-60 focus:outline-none disabled:opacity-50"
       />
 
       <!-- Mensajes de validación reactivos -->
@@ -78,7 +78,7 @@
         formControlName="description"
         placeholder="Ej. Fruta dulce y crujiente, rica en antioxidantes."
         [readonly]="id() !== 'new'"
-        class="text-secondary-light w-full px-3 py-2 rounded-lg bg-background border border-primary/30 focus:outline-none focus:border-primary line-clamp-5 read-only:opacity-60"
+        class="text-secondary-light bg-background border-primary/30 focus:border-primary line-clamp-5 w-full rounded-lg border px-3 py-2 read-only:opacity-60 focus:outline-none"
       ></textarea>
     </div>
 
@@ -90,7 +90,7 @@
         type="number"
         formControlName="price"
         placeholder="Ej. 2.50"
-        class="text-secondary-light w-full px-3 py-2 rounded-lg bg-background border border-primary/30 focus:outline-none focus:border-primary"
+        class="text-secondary-light bg-background border-primary/30 focus:border-primary w-full rounded-lg border px-3 py-2 focus:outline-none"
       />
 
       <!-- Mensajes de validación reactivos -->
@@ -113,7 +113,7 @@
         type="number"
         formControlName="stock"
         placeholder="Ej. 10"
-        class="text-secondary-light w-full px-3 py-2 rounded-lg bg-background border border-primary/30 focus:outline-none focus:border-primary"
+        class="text-secondary-light bg-background border-primary/30 focus:border-primary w-full rounded-lg border px-3 py-2 focus:outline-none"
       />
 
       <!-- Mensajes de validación reactivos -->
@@ -130,20 +130,20 @@
 
     <div class="flex flex-col gap-3">
       <label for="imageUrl" class="text-primary block text-sm font-medium">Imagen</label>
-      <div class="flex sm:flex-row flex-col-reverse gap-3 w-full">
-        <div class="w-32 h-32 shrink-0">
+      <div class="flex w-full flex-col-reverse gap-3 sm:flex-row">
+        <div class="h-32 w-32 shrink-0">
           <app-image-preview
             [url]="previewImageUrl()"
             [alt]="'Foto de ' + (form.controls.name.value || 'la fruta')"
           />
         </div>
-        <div class="space-y-1 sm:w-0 w-full flex-1">
+        <div class="w-full flex-1 space-y-1 sm:w-0">
           <textarea
             id="imageUrl"
             rows="3"
             formControlName="imageUrl"
             placeholder="Ej. https://example.com/image.jpg"
-            class="text-secondary-light w-full px-3 py-2 rounded-lg bg-background border border-primary/30 focus:outline-none focus:border-primary resize-none break-all"
+            class="text-secondary-light bg-background border-primary/30 focus:border-primary w-full resize-none rounded-lg border px-3 py-2 break-all focus:outline-none"
             (blur)="onBlurImageUrl()"
           ></textarea>
           @if (form.controls.imageUrl.invalid && form.controls.imageUrl.touched) {
@@ -154,15 +154,15 @@
     </div>
 
     <!-- Botones de acción -->
-    <div class="flex justify-end items-center gap-3 pt-4 mt-auto">
+    <div class="mt-auto flex items-center justify-end gap-3 pt-4">
       @if (id() !== 'new') {
         <button
           type="button"
           (click)="showDeleteModal.set(true)"
           aria-label="Eliminar Fruta"
-          class="flex items-center gap-3 px-4 py-2 rounded-lg bg-red-600 text-white font-semibold hover:bg-red-700 transition-colors disabled:opacity-50"
+          class="flex items-center gap-3 rounded-lg bg-red-600 px-4 py-2 font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-50"
         >
-          <lucide-icon [img]="deleteIcon" class="w-4 h-4" />
+          <lucide-icon [img]="deleteIcon" class="h-4 w-4" />
           @if (!isMobile()) {
             Eliminar
           }
@@ -185,9 +185,9 @@
           type="submit"
           [disabled]="isSubmitting()"
           aria-label="Guardar Fruta"
-          class="flex items-center gap-3 px-4 py-2 rounded-lg bg-primary text-background font-semibold disabled:opacity-50"
+          class="bg-primary text-background flex items-center gap-3 rounded-lg px-4 py-2 font-semibold disabled:opacity-50"
         >
-          <lucide-icon [img]="saveIcon" class="w-4 h-4" />
+          <lucide-icon [img]="saveIcon" class="h-4 w-4" />
           @if (!isMobile()) {
             Guardar
           }

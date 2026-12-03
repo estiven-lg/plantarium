@@ -10,12 +10,11 @@ import { Image, LucideAngularModule } from 'lucide-angular';
 export class ImagePreview {
   private readonly imageIcon = Image;
   url = input<string | null>();
-  alt = input<string>("Image preview");
+  alt = input<string>('Image preview');
   loadError = signal<boolean>(false);
 
   onLoadError(): void {
     console.error('Image failed to load:', this.url());
     // this.loadError.set(true);
   }
-
 }

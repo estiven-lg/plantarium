@@ -1,19 +1,19 @@
 <article
-  class="p-4 rounded-xl h-24 bg-surface border border-primary/20 hover:border-primary/50 transition-colors"
+  class="bg-surface border-primary/20 hover:border-primary/50 h-24 rounded-xl border p-4 transition-colors"
 >
-  <a routerLink="/plants/{{ plant().id }}" class="h-full w-full flex items-center gap-4">
+  <a routerLink="/plants/{{ plant().id }}" class="flex h-full w-full items-center gap-4">
     @if (plant().imageUrl) {
       <img
         src="{{ plant().imageUrl }}"
         alt="{{ plant().name }}"
-        class="w-fit h-full object-cover rounded-lg"
+        class="h-full w-fit rounded-lg object-cover"
       />
     } @else {
-      <lucide-icon [img]="plantsIcon" class="w-fit h-full text-primary mb-2"></lucide-icon>
+      <lucide-icon [img]="plantsIcon" class="text-primary mb-2 h-full w-fit"></lucide-icon>
     }
     <div>
-      <h3 class="font-bold text-lg text-primary">{{ plant().name }}</h3>
-      <p class="text-xs opacity-75 line-clamp-3">{{ plant().description }}</p>
+      <h3 class="text-primary text-lg font-bold">{{ plant().name }}</h3>
+      <p class="line-clamp-3 text-xs opacity-75">{{ plant().description }}</p>
     </div>
   </a>
 </article>

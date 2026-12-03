@@ -2,8 +2,8 @@
   <img [src]="url()" [alt]="alt()" (error)="onLoadError()" class="rounded-lg object-cover" />
 } @else {
   <div
-    class="w-full h-full flex items-center justify-center rounded-lg bg-background border border-primary/30"
+    class="bg-background border-primary/30 flex h-full w-full items-center justify-center rounded-lg border"
   >
-    <lucide-icon [img]="imageIcon" class="text-primary w-12 h-12"></lucide-icon>
+    <lucide-icon [img]="imageIcon" class="text-primary h-12 w-12"></lucide-icon>
   </div>
 }

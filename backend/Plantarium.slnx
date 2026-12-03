@@ -15,4 +15,7 @@
   <Folder Name="/src/Modules/Shared/">
     <Project Path="src/Modules/Shared/Plantarium.Modules.Shared.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/UnitTests/UnitTests.csproj" />
+  </Folder>
 </Solution>

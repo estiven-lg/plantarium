@@ -3,21 +3,26 @@ using Plantarium.Modules.Seeds.Application.DTOs;
 using Plantarium.Modules.Seeds.Application.Interfaces;
 using Plantarium.Modules.Seeds.Domain.Entities;
 using Plantarium.Modules.Seeds.Domain.Interfaces;
+using Plantarium.Modules.Shared.Application.Interfaces;
 
 namespace Plantarium.Modules.Seeds.Application.Services;
 
 public class SeedService : ISeedService
 {
     private readonly ISeedRepository _seedRepository;
+    private readonly IImageService _imageService;
 
-    public SeedService(ISeedRepository seedRepository)
+    public SeedService(ISeedRepository seedRepository, IImageService imageService)
     {
         _seedRepository = seedRepository;
+        _imageService = imageService;
     }
 
     public async Task<SeedResponseDto> CreateAsync(CreateSeedDto dto, CancellationToken cancellationToken = default)
     {
-        var seed = new Seed(dto.Name, dto.Description);
+        await _imageService.ValidateUrlImageAsync(dto.ImageUrl, cancellationToken);
+
+        var seed = new Seed(dto.Name, dto.Description, dto.ImageUrl);
 
         await _seedRepository.AddAsync(seed, cancellationToken);
 
@@ -58,8 +63,11 @@ public class SeedService : ISeedService
             return false;
         }
 
+        await _imageService.ValidateUrlImageAsync(dto.ImageUrl, cancellationToken);
+
         seed.Name = dto.Name;
         seed.Description = dto.Description;
+        seed.ImageUrl = dto.ImageUrl;
         seed.UpdatedAt = DateTime.UtcNow;
 
         await _seedRepository.UpdateAsync(seed, cancellationToken);
@@ -71,6 +79,7 @@ public class SeedService : ISeedService
         Id = seed.Id,
         Name = seed.Name,
         Description = seed.Description,
+        ImageUrl = seed.ImageUrl ?? string.Empty,
         CreatedAt = seed.CreatedAt,
         UpdatedAt = seed.UpdatedAt
     };

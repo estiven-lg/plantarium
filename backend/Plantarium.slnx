@@ -12,4 +12,7 @@
   <Folder Name="/src/Modules/Seeds/">
     <Project Path="src/Modules/Seeds/Plantarium.Modules.Seeds.csproj" />
   </Folder>
+  <Folder Name="/src/Modules/Shared/">
+    <Project Path="src/Modules/Shared/Plantarium.Modules.Shared.csproj" />
+  </Folder>
 </Solution>

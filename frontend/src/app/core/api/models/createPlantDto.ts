@@ -13,4 +13,6 @@ export interface CreatePlantDto {
   /** @nullable */
   description: string | null;
   price?: number;
+  /** @nullable */
+  imageUrl?: string | null;
 }

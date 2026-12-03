@@ -8,4 +8,6 @@
 export interface UpdateFruitDto {
   price: number;
   stock: number;
+  /** @nullable */
+  imageUrl?: string | null;
 }

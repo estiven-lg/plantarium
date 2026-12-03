@@ -10,4 +10,6 @@ export interface UpdateSeedDto {
   name?: string | null;
   /** @nullable */
   description?: string | null;
+  /** @nullable */
+  imageUrl?: string | null;
 }

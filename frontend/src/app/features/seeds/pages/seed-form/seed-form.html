@@ -85,6 +85,7 @@
     <div class="mt-auto flex items-center justify-end gap-3 pt-4">
       @if (id() !== 'new') {
         <button
+          data-testid="delete-seed-button"
           type="button"
           (click)="showDeleteModal.set(true)"
           aria-label="Eliminar Semilla"
@@ -110,6 +111,7 @@
       }
       <div class="flex gap-3">
         <button
+          data-testid="save-seed-button"
           type="submit"
           [disabled]="isSubmitting()"
           aria-label="Guardar Semilla"

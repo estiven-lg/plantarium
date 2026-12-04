@@ -28,6 +28,7 @@
 
     <div class="flex justify-end gap-3 pt-2">
       <button
+        data-testid="cancel-delete-button"
         type="button"
         (click)="cancelAction.emit()"
         [disabled]="isLoading()"
@@ -37,6 +38,7 @@
       </button>
 
       <button
+        data-testid="confirm-delete-button"
         type="button"
         (click)="confirmAction.emit()"
         [disabled]="isLoading()"

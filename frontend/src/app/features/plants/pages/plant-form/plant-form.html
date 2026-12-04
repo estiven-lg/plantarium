@@ -130,8 +130,10 @@
     <div class="mt-auto flex items-center justify-end gap-3 pt-4">
       @if (id() !== 'new') {
         <button
+          data-testid="delete-plant-button"
           type="button"
           (click)="showDeleteModal.set(true)"
+          aria-label="Eliminar Planta"
           class="flex items-center gap-3 rounded-lg bg-red-600 px-4 py-2 font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-50"
         >
           <lucide-icon [img]="deleteIcon" class="h-4 w-4" />
@@ -154,8 +156,10 @@
       }
       <div class="flex gap-3">
         <button
+          data-testid="save-plant-button"
           type="submit"
           [disabled]="isSubmitting()"
+          aria-label="Guardar Planta"
           class="bg-primary text-background flex items-center gap-3 rounded-lg px-4 py-2 font-semibold disabled:opacity-50"
         >
           <lucide-icon [img]="saveIcon" class="h-4 w-4" />

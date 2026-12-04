@@ -7,7 +7,7 @@ const eslintConfigPrettier = require('eslint-config-prettier');
 
 module.exports = defineConfig([
   {
-    ignores: ['dist/**', '.angular/**', 'src/app/api/**'],
+    ignores: ['dist/**', '.angular/**', 'src/app/api/**', "e2e/**"],
   },
   {
     files: ['**/*.ts'],

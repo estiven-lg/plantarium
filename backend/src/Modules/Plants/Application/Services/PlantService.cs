@@ -36,13 +36,13 @@ public class PlantService : IPlantService
     public async Task DeleteAsync(Guid id)
     {
         Plant? plant = await _repository.GetByIdAsync(id);
-        
+
         if (plant is null)
         {
             throw new Exception("Plant not found");
         }
 
-         _repository.Delete(plant);
+        _repository.Delete(plant);
         await _repository.SaveChangesAsync();
     }
 

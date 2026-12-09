@@ -1,12 +1,13 @@
 using Microsoft.EntityFrameworkCore;
-using Plantarium.Modules.Plants.Extensions;
+
+using Plantarium.Api.Middleware;
 using Plantarium.Modules.Fruits.Extensions;
-using Plantarium.Modules.Seeds.Extensions;
-using Plantarium.Modules.Plants.Infrastructure.Persistence;
 using Plantarium.Modules.Fruits.Infrastructure.Persistence;
+using Plantarium.Modules.Plants.Extensions;
+using Plantarium.Modules.Plants.Infrastructure.Persistence;
+using Plantarium.Modules.Seeds.Extensions;
 using Plantarium.Modules.Seeds.Infrastructure.Persistence;
 using Plantarium.Modules.Shared.Extensions;
-using Plantarium.Api.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -68,3 +69,6 @@ app.UseHttpsRedirection();
 app.MapControllers();
 
 app.Run();
+
+
+public partial class Program { }

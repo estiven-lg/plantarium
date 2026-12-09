@@ -1,5 +1,6 @@
 
 using Microsoft.EntityFrameworkCore;
+
 using Plantarium.Modules.Fruits.Domain.Entities;
 
 namespace Plantarium.Modules.Fruits.Infrastructure.Persistence;

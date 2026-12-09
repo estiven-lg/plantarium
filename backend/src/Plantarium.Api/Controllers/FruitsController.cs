@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+
 using Plantarium.Modules.Fruits.Application.Interfaces;
 
 [ApiController]

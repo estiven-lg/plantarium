@@ -4,43 +4,22 @@
  * Plantarium.Api
  * OpenAPI spec version: 1.0
  */
-import {
-  HttpClient
-} from '@angular/common/http';
-import type {
-  HttpContext,
-  HttpEvent,
-  HttpParams
-} from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
+import type { HttpContext, HttpEvent, HttpParams } from '@angular/common/http';
 
-import {
-  Injectable,
-  inject
-} from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 
-import type {
-  Observable
-} from 'rxjs';
+import type { Observable } from 'rxjs';
 
-import type {
-  CreatePlantDto,
-  PlantResponseDto,
-  UpdatePlantDto
-} from '../../models';
+import type { CreatePlantDto, PlantResponseDto, UpdatePlantDto } from '../../models';
 
-import type {
-  HttpHeaders,
-  HttpResponse as AngularHttpResponse
-} from '@angular/common/http';
-
-
+import type { HttpHeaders, HttpResponse as AngularHttpResponse } from '@angular/common/http';
 
 interface HttpClientOptions {
   readonly headers?: HttpHeaders | Record<string, string | string[]>;
   readonly context?: HttpContext;
   readonly params?:
-        | HttpParams
-      | Record<string, string | number | boolean | Array<string | number | boolean>>;
+    HttpParams | Record<string, string | number | boolean | Array<string | number | boolean>>;
   readonly reportProgress?: boolean;
   readonly withCredentials?: boolean;
   readonly credentials?: RequestCredentials;
@@ -52,7 +31,7 @@ interface HttpClientOptions {
   readonly referrer?: string;
   readonly integrity?: string;
   readonly referrerPolicy?: ReferrerPolicy;
-  readonly transferCache?: {includeHeaders?: string[]} | boolean;
+  readonly transferCache?: { includeHeaders?: string[] } | boolean;
   readonly timeout?: number;
 }
 
@@ -72,179 +51,183 @@ type HttpClientObserveOptions = HttpClientOptions & {
   readonly observe?: 'body' | 'events' | 'response';
 };
 
-
-
-
-
-
-
 @Injectable({ providedIn: 'root' })
 export class PlantsService {
   private readonly http = inject(HttpClient);
- getApiPlants<TData = PlantResponseDto[]>( options?: HttpClientBodyOptions): Observable<TData>;
- getApiPlants<TData = PlantResponseDto[]>( options?: HttpClientEventOptions): Observable<HttpEvent<TData>>;
- getApiPlants<TData = PlantResponseDto[]>( options?: HttpClientResponseOptions): Observable<AngularHttpResponse<TData>>;
+  getApiPlants<TData = PlantResponseDto[]>(options?: HttpClientBodyOptions): Observable<TData>;
   getApiPlants<TData = PlantResponseDto[]>(
-     options?: HttpClientObserveOptions): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    options?: HttpClientEventOptions,
+  ): Observable<HttpEvent<TData>>;
+  getApiPlants<TData = PlantResponseDto[]>(
+    options?: HttpClientResponseOptions,
+  ): Observable<AngularHttpResponse<TData>>;
+  getApiPlants<TData = PlantResponseDto[]>(
+    options?: HttpClientObserveOptions,
+  ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
     if (options?.observe === 'events') {
-      return this.http.get<TData>(
-      `/api/Plants`,{
+      return this.http.get<TData>(`/api/Plants`, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'events',
-      }
-    );
+      });
     }
 
     if (options?.observe === 'response') {
-      return this.http.get<TData>(
-      `/api/Plants`,{
+      return this.http.get<TData>(`/api/Plants`, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'response',
-      }
-    );
+      });
     }
 
-    return this.http.get<TData>(
-      `/api/Plants`,{
-        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-        observe: 'body',
-      }
-    );
+    return this.http.get<TData>(`/api/Plants`, {
+      ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+      observe: 'body',
+    });
   }
- postApiPlants<TData = PlantResponseDto>(createPlantDto?: CreatePlantDto, options?: HttpClientBodyOptions): Observable<TData>;
- postApiPlants<TData = PlantResponseDto>(createPlantDto?: CreatePlantDto, options?: HttpClientEventOptions): Observable<HttpEvent<TData>>;
- postApiPlants<TData = PlantResponseDto>(createPlantDto?: CreatePlantDto, options?: HttpClientResponseOptions): Observable<AngularHttpResponse<TData>>;
   postApiPlants<TData = PlantResponseDto>(
-    createPlantDto?: CreatePlantDto, options?: HttpClientObserveOptions): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    createPlantDto?: CreatePlantDto,
+    options?: HttpClientBodyOptions,
+  ): Observable<TData>;
+  postApiPlants<TData = PlantResponseDto>(
+    createPlantDto?: CreatePlantDto,
+    options?: HttpClientEventOptions,
+  ): Observable<HttpEvent<TData>>;
+  postApiPlants<TData = PlantResponseDto>(
+    createPlantDto?: CreatePlantDto,
+    options?: HttpClientResponseOptions,
+  ): Observable<AngularHttpResponse<TData>>;
+  postApiPlants<TData = PlantResponseDto>(
+    createPlantDto?: CreatePlantDto,
+    options?: HttpClientObserveOptions,
+  ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
     if (options?.observe === 'events') {
-      return this.http.post<TData>(
-      `/api/Plants`,
-      createPlantDto,{
+      return this.http.post<TData>(`/api/Plants`, createPlantDto, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'events',
-      }
-    );
+      });
     }
 
     if (options?.observe === 'response') {
-      return this.http.post<TData>(
-      `/api/Plants`,
-      createPlantDto,{
+      return this.http.post<TData>(`/api/Plants`, createPlantDto, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'response',
-      }
-    );
+      });
     }
 
-    return this.http.post<TData>(
-      `/api/Plants`,
-      createPlantDto,{
-        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-        observe: 'body',
-      }
-    );
+    return this.http.post<TData>(`/api/Plants`, createPlantDto, {
+      ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+      observe: 'body',
+    });
   }
- getApiPlantsId<TData = PlantResponseDto>(id: string, options?: HttpClientBodyOptions): Observable<TData>;
- getApiPlantsId<TData = PlantResponseDto>(id: string, options?: HttpClientEventOptions): Observable<HttpEvent<TData>>;
- getApiPlantsId<TData = PlantResponseDto>(id: string, options?: HttpClientResponseOptions): Observable<AngularHttpResponse<TData>>;
   getApiPlantsId<TData = PlantResponseDto>(
-    id: string, options?: HttpClientObserveOptions): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    id: string,
+    options?: HttpClientBodyOptions,
+  ): Observable<TData>;
+  getApiPlantsId<TData = PlantResponseDto>(
+    id: string,
+    options?: HttpClientEventOptions,
+  ): Observable<HttpEvent<TData>>;
+  getApiPlantsId<TData = PlantResponseDto>(
+    id: string,
+    options?: HttpClientResponseOptions,
+  ): Observable<AngularHttpResponse<TData>>;
+  getApiPlantsId<TData = PlantResponseDto>(
+    id: string,
+    options?: HttpClientObserveOptions,
+  ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
     if (options?.observe === 'events') {
-      return this.http.get<TData>(
-      `/api/Plants/${id}`,{
+      return this.http.get<TData>(`/api/Plants/${id}`, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'events',
-      }
-    );
+      });
     }
 
     if (options?.observe === 'response') {
-      return this.http.get<TData>(
-      `/api/Plants/${id}`,{
+      return this.http.get<TData>(`/api/Plants/${id}`, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'response',
-      }
-    );
+      });
     }
 
-    return this.http.get<TData>(
-      `/api/Plants/${id}`,{
-        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-        observe: 'body',
-      }
-    );
+    return this.http.get<TData>(`/api/Plants/${id}`, {
+      ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+      observe: 'body',
+    });
   }
- putApiPlantsId<TData = PlantResponseDto>(id: string,
-    updatePlantDto?: UpdatePlantDto, options?: HttpClientBodyOptions): Observable<TData>;
- putApiPlantsId<TData = PlantResponseDto>(id: string,
-    updatePlantDto?: UpdatePlantDto, options?: HttpClientEventOptions): Observable<HttpEvent<TData>>;
- putApiPlantsId<TData = PlantResponseDto>(id: string,
-    updatePlantDto?: UpdatePlantDto, options?: HttpClientResponseOptions): Observable<AngularHttpResponse<TData>>;
   putApiPlantsId<TData = PlantResponseDto>(
     id: string,
-    updatePlantDto?: UpdatePlantDto, options?: HttpClientObserveOptions): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    updatePlantDto?: UpdatePlantDto,
+    options?: HttpClientBodyOptions,
+  ): Observable<TData>;
+  putApiPlantsId<TData = PlantResponseDto>(
+    id: string,
+    updatePlantDto?: UpdatePlantDto,
+    options?: HttpClientEventOptions,
+  ): Observable<HttpEvent<TData>>;
+  putApiPlantsId<TData = PlantResponseDto>(
+    id: string,
+    updatePlantDto?: UpdatePlantDto,
+    options?: HttpClientResponseOptions,
+  ): Observable<AngularHttpResponse<TData>>;
+  putApiPlantsId<TData = PlantResponseDto>(
+    id: string,
+    updatePlantDto?: UpdatePlantDto,
+    options?: HttpClientObserveOptions,
+  ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
     if (options?.observe === 'events') {
-      return this.http.put<TData>(
-      `/api/Plants/${id}`,
-      updatePlantDto,{
+      return this.http.put<TData>(`/api/Plants/${id}`, updatePlantDto, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'events',
-      }
-    );
+      });
     }
 
     if (options?.observe === 'response') {
-      return this.http.put<TData>(
-      `/api/Plants/${id}`,
-      updatePlantDto,{
+      return this.http.put<TData>(`/api/Plants/${id}`, updatePlantDto, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'response',
-      }
-    );
+      });
     }
 
-    return this.http.put<TData>(
-      `/api/Plants/${id}`,
-      updatePlantDto,{
-        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-        observe: 'body',
-      }
-    );
+    return this.http.put<TData>(`/api/Plants/${id}`, updatePlantDto, {
+      ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+      observe: 'body',
+    });
   }
- deleteApiPlantsId<TData = void>(id: string, options?: HttpClientBodyOptions): Observable<TData>;
- deleteApiPlantsId<TData = void>(id: string, options?: HttpClientEventOptions): Observable<HttpEvent<TData>>;
- deleteApiPlantsId<TData = void>(id: string, options?: HttpClientResponseOptions): Observable<AngularHttpResponse<TData>>;
+  deleteApiPlantsId<TData = void>(id: string, options?: HttpClientBodyOptions): Observable<TData>;
   deleteApiPlantsId<TData = void>(
-    id: string, options?: HttpClientObserveOptions): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    id: string,
+    options?: HttpClientEventOptions,
+  ): Observable<HttpEvent<TData>>;
+  deleteApiPlantsId<TData = void>(
+    id: string,
+    options?: HttpClientResponseOptions,
+  ): Observable<AngularHttpResponse<TData>>;
+  deleteApiPlantsId<TData = void>(
+    id: string,
+    options?: HttpClientObserveOptions,
+  ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
     if (options?.observe === 'events') {
-      return this.http.delete<TData>(
-      `/api/Plants/${id}`,{
+      return this.http.delete<TData>(`/api/Plants/${id}`, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'events',
-      }
-    );
+      });
     }
 
     if (options?.observe === 'response') {
-      return this.http.delete<TData>(
-      `/api/Plants/${id}`,{
+      return this.http.delete<TData>(`/api/Plants/${id}`, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'response',
-      }
-    );
+      });
     }
 
-    return this.http.delete<TData>(
-      `/api/Plants/${id}`,{
-        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-        observe: 'body',
-      }
-    );
+    return this.http.delete<TData>(`/api/Plants/${id}`, {
+      ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+      observe: 'body',
+    });
   }
-};
+}
 
-export type GetApiPlantsClientResult = NonNullable<PlantResponseDto[]>
-export type PostApiPlantsClientResult = NonNullable<PlantResponseDto>
-export type GetApiPlantsIdClientResult = NonNullable<PlantResponseDto>
-export type PutApiPlantsIdClientResult = NonNullable<PlantResponseDto>
-export type DeleteApiPlantsIdClientResult = NonNullable<void>
+export type GetApiPlantsClientResult = NonNullable<PlantResponseDto[]>;
+export type PostApiPlantsClientResult = NonNullable<PlantResponseDto>;
+export type GetApiPlantsIdClientResult = NonNullable<PlantResponseDto>;
+export type PutApiPlantsIdClientResult = NonNullable<PlantResponseDto>;
+export type DeleteApiPlantsIdClientResult = NonNullable<void>;

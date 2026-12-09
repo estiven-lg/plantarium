@@ -1,7 +1,10 @@
 using Microsoft.EntityFrameworkCore;
+
 using Plantarium.Modules.Plants.Domain.Entities;
 using Plantarium.Modules.Plants.Domain.Interfaces;
 using Plantarium.Modules.Plants.Infrastructure.Persistence;
+
+namespace Plantarium.Modules.Plants.Infrastructure.Persistence.Repositories;
 
 public class PlantRepository : IPlantRepository
 {
@@ -19,7 +22,7 @@ public class PlantRepository : IPlantRepository
 
     public void Delete(Plant plant)
     {
-         _context.Plants.Remove(plant);
+        _context.Plants.Remove(plant);
     }
 
     public Task<List<Plant>> GetAllAsync()

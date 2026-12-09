@@ -5,7 +5,7 @@
   role="button"
   tabindex="0"
   aria-label="Cerrar modal"
-  class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
 >
   <!-- Caja del Modal: stopPropagation() evita que hacer clic adentro lo cierre -->
   <div
@@ -14,33 +14,35 @@
     role="dialog"
     aria-modal="true"
     tabindex="-1"
-    class="w-full max-w-md rounded-2xl bg-surface border border-primary/20 p-6 shadow-xl space-y-4"
+    class="bg-surface border-primary/20 w-full max-w-md space-y-4 rounded-2xl border p-6 shadow-xl"
   >
     <div class="flex items-start gap-3">
-      <div class="p-2.5 rounded-full bg-red-500/10 text-red-500 shrink-0">
-        <lucide-icon [img]="alertIcon" class="w-6 h-6"></lucide-icon>
+      <div class="shrink-0 rounded-full bg-red-500/10 p-2.5 text-red-500">
+        <lucide-icon [img]="alertIcon" class="h-6 w-6"></lucide-icon>
       </div>
       <div class="space-y-1">
-        <h3 class="text-lg font-bold text-text">{{ title() }}</h3>
+        <h3 class="text-text text-lg font-bold">{{ title() }}</h3>
         <p class="text-sm opacity-75">{{ message() }}</p>
       </div>
     </div>
 
     <div class="flex justify-end gap-3 pt-2">
       <button
+        data-testid="cancel-delete-button"
         type="button"
         (click)="cancelAction.emit()"
         [disabled]="isLoading()"
-        class="px-4 py-2 rounded-lg border border-primary/30 hover:bg-primary/10 transition-colors disabled:opacity-50"
+        class="border-primary/30 hover:bg-primary/10 rounded-lg border px-4 py-2 transition-colors disabled:opacity-50"
       >
         Cancelar
       </button>
 
       <button
+        data-testid="confirm-delete-button"
         type="button"
         (click)="confirmAction.emit()"
         [disabled]="isLoading()"
-        class="px-4 py-2 rounded-lg bg-red-600 text-white font-semibold hover:bg-red-700 transition-colors disabled:opacity-50"
+        class="rounded-lg bg-red-600 px-4 py-2 font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-50"
       >
         {{ isLoading() ? 'Eliminando...' : confirmText() }}
       </button>

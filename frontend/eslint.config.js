@@ -4,6 +4,8 @@ const { defineConfig } = require('eslint/config');
 const tseslint = require('typescript-eslint');
 const angular = require('angular-eslint');
 const eslintConfigPrettier = require('eslint-config-prettier');
+const prettier = require('eslint-plugin-prettier');
+
 
 module.exports = defineConfig([
   {
@@ -18,8 +20,12 @@ module.exports = defineConfig([
       angular.configs.tsRecommended,
       eslintConfigPrettier,
     ],
+    plugins: {
+      prettier,
+    },
     processor: angular.processInlineTemplates,
     rules: {
+      "prettier/prettier": "warn",
       '@angular-eslint/directive-selector': [
         'error',
         {

@@ -1,1 +1,1 @@
-export * from "./breakpoint.service";
+export * from './breakpoint.service';

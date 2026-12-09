@@ -16,7 +16,7 @@ export class ImagePreview {
   constructor() {
     // Si la URL cambia, reseteamos el estado de error
     effect(() => {
-      this.url(); 
+      this.url();
       this.loadError.set(false);
     });
   }

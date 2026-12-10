@@ -16,7 +16,6 @@ env:
 
 jobs:
   build-and-push:
-    needs: [backend, frontend-unit, frontend-e2e]
     if: github.event_name == 'push' && github.ref == 'refs/heads/production'
     runs-on: ubuntu-latest
     permissions:

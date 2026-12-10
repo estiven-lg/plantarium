@@ -7,6 +7,7 @@ import { FruitFormSkeleton } from '@features/fruits/components/fruit-form-skelet
 import { FruitDeleteModal } from '@features/fruits/components/fruit-delete-modal/fruit-delete-modal';
 import { ToastService } from '@core/services/toast.service';
 import { BreakpointService } from '@core/services/breakpoint.service';
+import { ImagePreview } from '@shared/components/image-preview/image-preview';
 
 @Component({
   selector: 'app-fruit-form',
@@ -17,6 +18,7 @@ import { BreakpointService } from '@core/services/breakpoint.service';
     LucideAngularModule,
     FruitFormSkeleton,
     FruitDeleteModal,
+    ImagePreview,
   ],
   templateUrl: './fruit-form.html',
 })
@@ -35,6 +37,7 @@ export class FruitForm implements OnInit {
 
   showDeleteModal = signal<boolean>(false);
   isDeleting = signal<boolean>(false);
+  previewImageUrl = signal<string | null>(null);
 
   id = input.required<string>();
   isSubmitting = signal<boolean>(false);
@@ -47,6 +50,7 @@ export class FruitForm implements OnInit {
     description: ['', []],
     price: [0, [Validators.required, Validators.min(0)]],
     stock: [0, [Validators.required, Validators.min(0)]],
+    imageUrl: ['', []],
   });
 
   ngOnInit(): void {
@@ -63,7 +67,9 @@ export class FruitForm implements OnInit {
             description: fruit.description ?? '',
             price: fruit.price ?? 0,
             stock: fruit.stock ?? 0,
+            imageUrl: fruit.imageUrl ?? '',
           });
+          this.previewImageUrl.set(fruit.imageUrl ?? null);
           this.isLoading.set(false);
         },
         error: (err) => {
@@ -88,18 +94,21 @@ export class FruitForm implements OnInit {
     let request$;
 
     if (fruitId === 'new') {
-      // Modo Creación: CreateFruitDto (name, scientificName, description, price)
+      // Modo Creación: CreateFruitDto (name, scientificName, description, price, imageUrl)
       request$ = this.fruitsService.create({
         name: formValues.name,
         scientificName: formValues.scientificName,
         description: formValues.description,
         price: formValues.price,
+        stock: formValues.stock,
+        imageUrl: formValues.imageUrl,
       });
     } else {
-      // Modo Edición: UpdateFruitDto (price, stock)
+      // Modo Edición: UpdateFruitDto (price, stock, imageUrl)
       request$ = this.fruitsService.update(fruitId, {
         price: formValues.price,
         stock: formValues.stock,
+        imageUrl: formValues.imageUrl,
       });
     }
 
@@ -134,5 +143,10 @@ export class FruitForm implements OnInit {
         this.toast.error('Error al eliminar la fruta. Por favor, inténtalo de nuevo.');
       },
     });
+  }
+
+  onBlurImageUrl(): void {
+    const imageUrl = this.form.get('imageUrl')?.value;
+    this.previewImageUrl.set(imageUrl || null);
   }
 }

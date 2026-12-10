@@ -10,7 +10,6 @@ import { LucideAngularModule, Plus } from 'lucide-angular';
   templateUrl: './plant-list-header.html',
 })
 export class PlantListHeader {
-
   private readonly plusIcon = Plus;
   private readonly breakpointService = inject(BreakpointService);
 

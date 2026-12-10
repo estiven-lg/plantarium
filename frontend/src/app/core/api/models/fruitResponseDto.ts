@@ -15,4 +15,6 @@ export interface FruitResponseDto {
   description: string | null;
   price?: number;
   stock?: number;
+  /** @nullable */
+  imageUrl?: string | null;
 }

@@ -20,10 +20,9 @@ export class SidebarComponent {
   private breakpointService = inject(BreakpointService);
 
   isMobile = this.breakpointService.isMobile;
-  isCollapsed =  signal(this.isMobile());
+  isCollapsed = signal(this.isMobile());
 
   toggleSidebar() {
-    this.isCollapsed.update(value => !value);
+    this.isCollapsed.update((value) => !value);
   }
-
 }

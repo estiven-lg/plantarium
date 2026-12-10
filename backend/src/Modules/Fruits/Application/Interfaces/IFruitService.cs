@@ -1,5 +1,6 @@
 
 namespace Plantarium.Modules.Fruits.Application.Interfaces;
+
 public interface IFruitService
 {
     Task<List<FruitResponseDto>> GetAllAsync();
@@ -7,4 +8,5 @@ public interface IFruitService
     Task<FruitResponseDto> CreateAsync(CreateFruitDto dto);
     Task<FruitResponseDto?> UpdateAsync(Guid id, UpdateFruitDto dto);
     Task DeleteAsync(Guid id);
+
 }

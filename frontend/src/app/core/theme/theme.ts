@@ -2,11 +2,11 @@ import { Injectable, signal, effect, inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ThemeService {
   private platformId = inject(PLATFORM_ID);
-  
+
   // Signal que guarda el estado actual del tema
   isDark = signal<boolean>(false);
 
@@ -15,14 +15,14 @@ export class ThemeService {
       // 1. Revisar si el usuario ya había guardado una preferencia o si su sistema operativo usa modo oscuro
       const savedTheme = localStorage.getItem('plantarium-theme');
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      
+
       this.isDark.set(savedTheme ? savedTheme === 'dark' : prefersDark);
 
       // 2. Effect: cada vez que cambie `isDark()`, actualiza la clase en <html> y guarda en localStorage
       effect(() => {
         const dark = this.isDark();
         const htmlElement = document.documentElement;
-        
+
         if (dark) {
           htmlElement.classList.add('dark');
           localStorage.setItem('plantarium-theme', 'dark');
@@ -35,6 +35,6 @@ export class ThemeService {
   }
 
   toggleTheme(): void {
-    this.isDark.update(current => !current);
+    this.isDark.update((current) => !current);
   }
 }

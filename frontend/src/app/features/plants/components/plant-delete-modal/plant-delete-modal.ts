@@ -8,12 +8,10 @@ import { LucideAngularModule, TriangleAlert } from 'lucide-angular';
   templateUrl: './plant-delete-modal.html',
 })
 export class PlantDeleteModal {
-
   title = input.required<string>();
   message = input.required<string>();
   confirmText = input<string>('Eliminar');
   isLoading = input<boolean>(false);
-
 
   confirmAction = output<void>();
   cancelAction = output<void>();

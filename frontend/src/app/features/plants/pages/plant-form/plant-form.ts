@@ -7,6 +7,7 @@ import { PlantFormSkeleton } from '@features/plants/components/plant-form-skelet
 import { PlantDeleteModal } from '@features/plants/components/plant-delete-modal/plant-delete-modal';
 import { ToastService } from '@core/services/toast.service';
 import { BreakpointService } from '@core/services/breakpoint.service';
+import { ImagePreview } from '@shared/components/image-preview/image-preview';
 
 @Component({
   selector: 'app-plant-form',
@@ -17,6 +18,7 @@ import { BreakpointService } from '@core/services/breakpoint.service';
     LucideAngularModule,
     PlantFormSkeleton,
     PlantDeleteModal,
+    ImagePreview,
   ],
   templateUrl: './plant-form.html',
 })
@@ -34,6 +36,7 @@ export class PlantForm implements OnInit {
   isMobile = this.breakpointService.isMobile;
   showDeleteModal = signal<boolean>(false);
   isDeleting = signal<boolean>(false);
+  previewImageUrl = signal<string | null>(null);
 
   id = input.required<string>();
   isSubmitting = signal<boolean>(false);
@@ -45,6 +48,7 @@ export class PlantForm implements OnInit {
     scientificName: ['', [Validators.required]],
     description: ['', []],
     price: [0, [Validators.required, Validators.min(0)]],
+    imageUrl: ['', []],
   });
 
   ngOnInit(): void {
@@ -60,7 +64,10 @@ export class PlantForm implements OnInit {
             scientificName: plant.scientificName ?? '',
             description: plant.description ?? '',
             price: plant.price ?? 0,
+            imageUrl: plant.imageUrl ?? '',
           });
+
+          this.previewImageUrl.set(plant.imageUrl ?? null);
           this.isLoading.set(false);
         },
         error: (err) => {
@@ -124,5 +131,10 @@ export class PlantForm implements OnInit {
         this.toast.error('Error al eliminar la planta. Por favor, inténtalo de nuevo.');
       },
     });
+  }
+
+  onBlurImageUrl(): void {
+    const imageUrl = this.form.get('imageUrl')?.value;
+    this.previewImageUrl.set(imageUrl || null);
   }
 }

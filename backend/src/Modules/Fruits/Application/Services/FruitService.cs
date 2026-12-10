@@ -1,14 +1,17 @@
 using Plantarium.Modules.Fruits.Application.Interfaces;
 using Plantarium.Modules.Fruits.Domain.Entities;
 using Plantarium.Modules.Fruits.Domain.Interfaces;
+using Plantarium.Modules.Shared.Application.Interfaces;
 
 public class FruitService : IFruitService
 {
     private readonly IFruitRepository _repository;
+    private readonly IImageService _imageService;
 
-    public FruitService(IFruitRepository repository)
+    public FruitService(IFruitRepository repository, IImageService imageService)
     {
         _repository = repository;
+        _imageService = imageService;
     }
 
     public async Task<FruitResponseDto> CreateAsync(CreateFruitDto dto)
@@ -17,8 +20,12 @@ public class FruitService : IFruitService
             name: dto.Name,
             scientificName: dto.ScientificName,
             description: dto.Description,
-            price: dto.Price
+            price: dto.Price,
+            stock: dto.Stock,
+            imageUrl: dto.ImageUrl
         );
+
+        await _imageService.ValidateUrlImageAsync(dto.ImageUrl);
 
         await _repository.AddAsync(fruit);
         await _repository.SaveChangesAsync();
@@ -30,6 +37,8 @@ public class FruitService : IFruitService
             ScientificName = fruit.ScientificName,
             Description = fruit.Description,
             Price = fruit.Price,
+            Stock = fruit.Stock,
+            ImageUrl = fruit.ImageUrl ?? string.Empty
         };
     }
 
@@ -55,7 +64,8 @@ public class FruitService : IFruitService
             ScientificName = fruit.ScientificName,
             Description = fruit.Description,
             Price = fruit.Price,
-            Stock = fruit.Stock
+            Stock = fruit.Stock,
+            ImageUrl = fruit.ImageUrl ?? string.Empty
         }).ToList();
     }
 
@@ -74,7 +84,8 @@ public class FruitService : IFruitService
             ScientificName = fruit.ScientificName,
             Description = fruit.Description,
             Price = fruit.Price,
-            Stock = fruit.Stock
+            Stock = fruit.Stock,
+            ImageUrl = fruit.ImageUrl ?? string.Empty
         };
     }
 
@@ -89,6 +100,10 @@ public class FruitService : IFruitService
         fruit.Price = dto.Price;
         fruit.Stock = dto.Stock;
 
+        await _imageService.ValidateUrlImageAsync(dto.ImageUrl);
+
+        fruit.ImageUrl = dto.ImageUrl;
+
         await _repository.Update(fruit);
         await _repository.SaveChangesAsync();
 
@@ -99,7 +114,9 @@ public class FruitService : IFruitService
             ScientificName = fruit.ScientificName,
             Description = fruit.Description,
             Price = fruit.Price,
-            Stock = fruit.Stock
+            Stock = fruit.Stock,
+            ImageUrl = fruit.ImageUrl ?? string.Empty
         };
     }
+
 }

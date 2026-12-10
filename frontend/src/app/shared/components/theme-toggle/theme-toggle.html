@@ -4,7 +4,7 @@
   [attr.aria-checked]="themeService.isDark()"
   [attr.aria-label]="themeService.isDark() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
   (click)="themeService.toggleTheme()"
-  class="bg-accent relative flex h-8 w-14 items-center rounded-full transition-colors duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+  class="bg-accent focus-visible:ring-primary relative flex h-8 w-14 cursor-pointer items-center rounded-full transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
   /* [ngClass]="themeService.isDark() ? 'bg-blue-950' : 'bg-sky-300'" */
 >
   <span
@@ -12,9 +12,9 @@
     [ngClass]="themeService.isDark() ? 'translate-x-6' : 'translate-x-0'"
   >
     @if (themeService.isDark()) {
-      <lucide-icon [img]="MoonIcon" class="h-4 w-4 text-primary"> </lucide-icon>
+      <lucide-icon [img]="MoonIcon" class="text-primary h-4 w-4"> </lucide-icon>
     } @else {
-      <lucide-icon [img]="SunIcon" class="h-4 w-4 text-primary"> </lucide-icon>
+      <lucide-icon [img]="SunIcon" class="text-primary h-4 w-4"> </lucide-icon>
     }
   </span>
 </button>

@@ -6,7 +6,8 @@
     "types": []
   },
   "include": [
-    "src/**/*.ts"
+    "src/**/*.ts",
+    "test-setup.ts"
   ],
   "exclude": [
     "src/**/*.spec.ts"

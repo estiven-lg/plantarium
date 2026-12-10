@@ -1,0 +1,15 @@
+@if (url() && !loadError()) {
+  <img
+    [src]="url()"
+    [alt]="alt()"
+    (loadeddata)="onLoad()"
+    (error)="onLoadError()"
+    class="rounded-lg object-cover"
+  />
+} @else {
+  <div
+    class="bg-background border-primary/30 flex h-full w-full items-center justify-center rounded-lg border"
+  >
+    <lucide-icon [img]="imageIcon" class="text-primary h-12 w-12"></lucide-icon>
+  </div>
+}

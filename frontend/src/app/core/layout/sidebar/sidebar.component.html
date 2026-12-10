@@ -1,4 +1,4 @@
-<div class="min-w-18 h-full">
+<div class="h-full min-w-18">
   @if (isMobile() && !isCollapsed()) {
     <div
       (click)="isCollapsed.set(true)"
@@ -6,57 +6,60 @@
       (keydown.space)="isCollapsed.set(true)"
       role="button"
       tabindex="0"
-      class="fixed inset-0 bg-black/40 z-40"
+      class="fixed inset-0 z-40 bg-black/40"
     ></div>
   }
 
   <aside
-    class=" bg-background z-40 border-r border-primary/10 flex flex-col shrink-0 h-full select-none bg- transition-all duration-300"
+    class="bg-background border-primary/10 bg- z-40 flex h-full shrink-0 flex-col border-r transition-all duration-300 select-none"
     [class.fixed]="isMobile()"
     [class.w-18]="isCollapsed()"
     [class.w-64]="!isCollapsed()"
   >
-    <div class="flex items-center bg-accent-light h-16 border-b border-primary/10 gap-3 px-4">
-      <lucide-icon [img]="SunIcon" class="w-12 h-12 text-primary" (click)="toggleSidebar()" />
+    <div class="bg-accent-light border-primary/10 flex h-16 items-center gap-3 border-b px-4">
+      <lucide-icon [img]="SunIcon" class="text-primary h-12 w-12" (click)="toggleSidebar()" />
       @if (!isCollapsed()) {
-        <span class="text-xl font-bold text-primary tracking-tight">Plantarium</span>
+        <span class="text-primary text-xl font-bold tracking-tight">Plantarium</span>
       }
     </div>
-    <nav class="p-4 flex-1 space-y-1.5">
+    <nav class="flex-1 space-y-1.5 p-4">
       <a
+        data-testid="nav-fruits"
         routerLink="/fruits"
         routerLinkActive="bg-primary/10"
-        class="flex items-center h-10 gap-3 px-3 py-2.5 rounded-lg text-primary hover:bg-background transition font-medium"
+        class="text-primary hover:bg-background flex h-10 items-center gap-3 rounded-lg px-3 py-2.5 font-medium transition"
       >
-        <lucide-icon [img]="fruitsIcon" class="w-5 h-5 text-primary"></lucide-icon>
+        <lucide-icon [img]="fruitsIcon" class="text-primary h-5 w-5"></lucide-icon>
         @if (!isCollapsed()) {
           <span>Frutas</span>
         }
       </a>
       <a
+        data-testid="nav-seeds"
         routerLink="/seeds"
         routerLinkActive="bg-primary/10"
-        class="flex items-center h-10 gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary font-medium transition"
+        class="bg-primary/10 text-primary flex h-10 items-center gap-3 rounded-lg px-3 py-2.5 font-medium transition"
       >
-        <lucide-icon [img]="seedsIcon" class="w-5 h-5 text-primary"></lucide-icon>
+        <lucide-icon [img]="seedsIcon" class="text-primary h-5 w-5"></lucide-icon>
         @if (!isCollapsed()) {
           <span>Semillas</span>
         }
       </a>
       <a
+        data-testid="nav-plants"
         routerLink="/plants"
         routerLinkActive="bg-primary/10"
-        class="flex items-center h-10 gap-3 px-3 py-2.5 rounded-lg text-primary hover:bg-background transition font-medium"
+        class="text-primary hover:bg-background flex h-10 items-center gap-3 rounded-lg px-3 py-2.5 font-medium transition"
       >
-        <lucide-icon [img]="plantsIcon" class="w-5 h-5 text-primary"></lucide-icon>
+        <lucide-icon [img]="plantsIcon" class="text-primary h-5 w-5"></lucide-icon>
         @if (!isCollapsed()) {
           <span>Plantas</span>
         }
       </a>
     </nav>
 
-    <div class="h-12 bg-accent-light py-4 px-6 border-t border-primary/10 text-sm text-primary">
- 
-    </div>
+    <div
+      class="bg-accent-light border-primary/10 text-primary h-12 border-t px-6 py-4 text-sm"
+    ></div>
   </aside>
 </div>

@@ -8,7 +8,7 @@ import { BreakpointService } from '@core/services/breakpoint.service';
   styleUrl: './footer.component.css',
 })
 export class FooterComponent {
-   private breakpointService = inject(BreakpointService);
+  private breakpointService = inject(BreakpointService);
 
-   isMobile = this.breakpointService.isMobile;
+  isMobile = this.breakpointService.isMobile;
 }

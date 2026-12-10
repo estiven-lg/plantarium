@@ -4,45 +4,23 @@
  * Plantarium.Api
  * OpenAPI spec version: 1.0
  */
-import {
-  HttpClient
-} from '@angular/common/http';
-import type {
-  HttpContext,
-  HttpEvent,
-  HttpParams
-} from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
+import type { HttpContext, HttpEvent, HttpParams } from '@angular/common/http';
 
-import {
-  Injectable,
-  inject
-} from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 
-import type {
-  Observable
-} from 'rxjs';
+import type { Observable } from 'rxjs';
 
-import type {
-  CreateSeedDto,
-  SeedResponseDto,
-  UpdateSeedDto
-} from '../../models';
+import type { CreateSeedDto, SeedResponseDto, UpdateSeedDto } from '../../models';
 
-import {
-  HttpHeaders
-} from '@angular/common/http';
-import type {
-  HttpResponse as AngularHttpResponse
-} from '@angular/common/http';
-
-
+import { HttpHeaders } from '@angular/common/http';
+import type { HttpResponse as AngularHttpResponse } from '@angular/common/http';
 
 interface HttpClientOptions {
   readonly headers?: HttpHeaders | Record<string, string | string[]>;
   readonly context?: HttpContext;
   readonly params?:
-        | HttpParams
-      | Record<string, string | number | boolean | Array<string | number | boolean>>;
+    HttpParams | Record<string, string | number | boolean | Array<string | number | boolean>>;
   readonly reportProgress?: boolean;
   readonly withCredentials?: boolean;
   readonly credentials?: RequestCredentials;
@@ -54,7 +32,7 @@ interface HttpClientOptions {
   readonly referrer?: string;
   readonly integrity?: string;
   readonly referrerPolicy?: ReferrerPolicy;
-  readonly transferCache?: {includeHeaders?: string[]} | boolean;
+  readonly transferCache?: { includeHeaders?: string[] } | boolean;
   readonly timeout?: number;
 }
 
@@ -74,11 +52,7 @@ type HttpClientObserveOptions = HttpClientOptions & {
   readonly observe?: 'body' | 'events' | 'response';
 };
 
-
-
-
-
-export type GetApiSeedsAccept = typeof GetApiSeedsAccept[keyof typeof GetApiSeedsAccept];
+export type GetApiSeedsAccept = (typeof GetApiSeedsAccept)[keyof typeof GetApiSeedsAccept];
 
 export const GetApiSeedsAccept = {
   text_plain: 'text/plain',
@@ -86,7 +60,7 @@ export const GetApiSeedsAccept = {
   text_json: 'text/json',
 } as const;
 
-export type PostApiSeedsAccept = typeof PostApiSeedsAccept[keyof typeof PostApiSeedsAccept];
+export type PostApiSeedsAccept = (typeof PostApiSeedsAccept)[keyof typeof PostApiSeedsAccept];
 
 export const PostApiSeedsAccept = {
   text_plain: 'text/plain',
@@ -94,7 +68,7 @@ export const PostApiSeedsAccept = {
   text_json: 'text/json',
 } as const;
 
-export type GetApiSeedsIdAccept = typeof GetApiSeedsIdAccept[keyof typeof GetApiSeedsIdAccept];
+export type GetApiSeedsIdAccept = (typeof GetApiSeedsIdAccept)[keyof typeof GetApiSeedsIdAccept];
 
 export const GetApiSeedsIdAccept = {
   text_plain: 'text/plain',
@@ -102,7 +76,7 @@ export const GetApiSeedsIdAccept = {
   text_json: 'text/json',
 } as const;
 
-export type PutApiSeedsIdAccept = typeof PutApiSeedsIdAccept[keyof typeof PutApiSeedsIdAccept];
+export type PutApiSeedsIdAccept = (typeof PutApiSeedsIdAccept)[keyof typeof PutApiSeedsIdAccept];
 
 export const PutApiSeedsIdAccept = {
   text_plain: 'text/plain',
@@ -113,212 +87,232 @@ export const PutApiSeedsIdAccept = {
 @Injectable({ providedIn: 'root' })
 export class SeedsService {
   private readonly http = inject(HttpClient);
- getApiSeeds(accept: 'text/plain', options?: HttpClientOptions): Observable<string>;
-  getApiSeeds(accept: 'application/json', options?: HttpClientOptions): Observable<SeedResponseDto[]>;
+  getApiSeeds(accept: 'text/plain', options?: HttpClientOptions): Observable<string>;
+  getApiSeeds(
+    accept: 'application/json',
+    options?: HttpClientOptions,
+  ): Observable<SeedResponseDto[]>;
   getApiSeeds(accept: 'text/json', options?: HttpClientOptions): Observable<SeedResponseDto[]>;
-  getApiSeeds(accept?: GetApiSeedsAccept, options?: HttpClientOptions): Observable<SeedResponseDto[] | string>;
+  getApiSeeds(
+    accept?: GetApiSeedsAccept,
+    options?: HttpClientOptions,
+  ): Observable<SeedResponseDto[] | string>;
   getApiSeeds(
     accept: GetApiSeedsAccept = 'application/json',
-    options?: HttpClientOptions
+    options?: HttpClientOptions,
   ): Observable<SeedResponseDto[] | string> {
-    const headers = options?.headers instanceof HttpHeaders
-      ? options.headers.set('Accept', accept)
-      : { ...(options?.headers ?? {}), Accept: accept };
+    const headers =
+      options?.headers instanceof HttpHeaders
+        ? options.headers.set('Accept', accept)
+        : { ...(options?.headers ?? {}), Accept: accept };
 
     if (accept.includes('json') || accept.includes('+json')) {
       return this.http.get<SeedResponseDto[]>(`/api/Seeds`, {
         ...options,
         responseType: 'json',
         headers,
-
-
       });
     } else if (accept.startsWith('text/') || accept.includes('xml')) {
       return this.http.get(`/api/Seeds`, {
         ...options,
         responseType: 'text',
         headers,
-
-
       }) as Observable<string>;
     }
 
     return this.http.get<SeedResponseDto[]>(`/api/Seeds`, {
-        ...options,
-        responseType: 'json',
-        headers,
-
-
-      });
+      ...options,
+      responseType: 'json',
+      headers,
+    });
   }
- postApiSeeds(createSeedDto: CreateSeedDto | undefined,
-    accept: 'text/plain', options?: HttpClientOptions): Observable<string>;
-  postApiSeeds(createSeedDto: CreateSeedDto | undefined,
-    accept: 'application/json', options?: HttpClientOptions): Observable<SeedResponseDto>;
-  postApiSeeds(createSeedDto: CreateSeedDto | undefined,
-    accept: 'text/json', options?: HttpClientOptions): Observable<SeedResponseDto>;
-  postApiSeeds(createSeedDto?: CreateSeedDto,
-    accept?: PostApiSeedsAccept, options?: HttpClientOptions): Observable<SeedResponseDto | string>;
+  postApiSeeds(
+    createSeedDto: CreateSeedDto | undefined,
+    accept: 'text/plain',
+    options?: HttpClientOptions,
+  ): Observable<string>;
+  postApiSeeds(
+    createSeedDto: CreateSeedDto | undefined,
+    accept: 'application/json',
+    options?: HttpClientOptions,
+  ): Observable<SeedResponseDto>;
+  postApiSeeds(
+    createSeedDto: CreateSeedDto | undefined,
+    accept: 'text/json',
+    options?: HttpClientOptions,
+  ): Observable<SeedResponseDto>;
+  postApiSeeds(
+    createSeedDto?: CreateSeedDto,
+    accept?: PostApiSeedsAccept,
+    options?: HttpClientOptions,
+  ): Observable<SeedResponseDto | string>;
   postApiSeeds(
     createSeedDto?: CreateSeedDto,
     accept: PostApiSeedsAccept = 'application/json',
-    options?: HttpClientOptions
+    options?: HttpClientOptions,
   ): Observable<SeedResponseDto | string> {
-    const headers = options?.headers instanceof HttpHeaders
-      ? options.headers.set('Accept', accept)
-      : { ...(options?.headers ?? {}), Accept: accept };
+    const headers =
+      options?.headers instanceof HttpHeaders
+        ? options.headers.set('Accept', accept)
+        : { ...(options?.headers ?? {}), Accept: accept };
 
     if (accept.includes('json') || accept.includes('+json')) {
       return this.http.post<SeedResponseDto>(`/api/Seeds`, createSeedDto, {
         ...options,
         responseType: 'json',
         headers,
-
-
       });
     } else if (accept.startsWith('text/') || accept.includes('xml')) {
       return this.http.post(`/api/Seeds`, createSeedDto, {
         ...options,
         responseType: 'text',
         headers,
-
-
       }) as Observable<string>;
     }
 
     return this.http.post<SeedResponseDto>(`/api/Seeds`, createSeedDto, {
-        ...options,
-        responseType: 'json',
-        headers,
-
-
-      });
+      ...options,
+      responseType: 'json',
+      headers,
+    });
   }
- getApiSeedsId(id: string,
-    accept: 'text/plain', options?: HttpClientOptions): Observable<string>;
-  getApiSeedsId(id: string,
-    accept: 'application/json', options?: HttpClientOptions): Observable<SeedResponseDto>;
-  getApiSeedsId(id: string,
-    accept: 'text/json', options?: HttpClientOptions): Observable<SeedResponseDto>;
-  getApiSeedsId(id: string,
-    accept?: GetApiSeedsIdAccept, options?: HttpClientOptions): Observable<SeedResponseDto | string>;
+  getApiSeedsId(id: string, accept: 'text/plain', options?: HttpClientOptions): Observable<string>;
+  getApiSeedsId(
+    id: string,
+    accept: 'application/json',
+    options?: HttpClientOptions,
+  ): Observable<SeedResponseDto>;
+  getApiSeedsId(
+    id: string,
+    accept: 'text/json',
+    options?: HttpClientOptions,
+  ): Observable<SeedResponseDto>;
+  getApiSeedsId(
+    id: string,
+    accept?: GetApiSeedsIdAccept,
+    options?: HttpClientOptions,
+  ): Observable<SeedResponseDto | string>;
   getApiSeedsId(
     id: string,
     accept: GetApiSeedsIdAccept = 'application/json',
-    options?: HttpClientOptions
+    options?: HttpClientOptions,
   ): Observable<SeedResponseDto | string> {
-    const headers = options?.headers instanceof HttpHeaders
-      ? options.headers.set('Accept', accept)
-      : { ...(options?.headers ?? {}), Accept: accept };
+    const headers =
+      options?.headers instanceof HttpHeaders
+        ? options.headers.set('Accept', accept)
+        : { ...(options?.headers ?? {}), Accept: accept };
 
     if (accept.includes('json') || accept.includes('+json')) {
       return this.http.get<SeedResponseDto>(`/api/Seeds/${id}`, {
         ...options,
         responseType: 'json',
         headers,
-
-
       });
     } else if (accept.startsWith('text/') || accept.includes('xml')) {
       return this.http.get(`/api/Seeds/${id}`, {
         ...options,
         responseType: 'text',
         headers,
-
-
       }) as Observable<string>;
     }
 
     return this.http.get<SeedResponseDto>(`/api/Seeds/${id}`, {
-        ...options,
-        responseType: 'json',
-        headers,
-
-
-      });
+      ...options,
+      responseType: 'json',
+      headers,
+    });
   }
- putApiSeedsId(id: string,
+  putApiSeedsId(
+    id: string,
     updateSeedDto: UpdateSeedDto | undefined,
-    accept: 'text/plain', options?: HttpClientOptions): Observable<string>;
-  putApiSeedsId(id: string,
+    accept: 'text/plain',
+    options?: HttpClientOptions,
+  ): Observable<string>;
+  putApiSeedsId(
+    id: string,
     updateSeedDto: UpdateSeedDto | undefined,
-    accept: 'application/json', options?: HttpClientOptions): Observable<SeedResponseDto>;
-  putApiSeedsId(id: string,
+    accept: 'application/json',
+    options?: HttpClientOptions,
+  ): Observable<SeedResponseDto>;
+  putApiSeedsId(
+    id: string,
     updateSeedDto: UpdateSeedDto | undefined,
-    accept: 'text/json', options?: HttpClientOptions): Observable<SeedResponseDto>;
-  putApiSeedsId(id: string,
+    accept: 'text/json',
+    options?: HttpClientOptions,
+  ): Observable<SeedResponseDto>;
+  putApiSeedsId(
+    id: string,
     updateSeedDto?: UpdateSeedDto,
-    accept?: PutApiSeedsIdAccept, options?: HttpClientOptions): Observable<SeedResponseDto | string>;
+    accept?: PutApiSeedsIdAccept,
+    options?: HttpClientOptions,
+  ): Observable<SeedResponseDto | string>;
   putApiSeedsId(
     id: string,
     updateSeedDto?: UpdateSeedDto,
     accept: PutApiSeedsIdAccept = 'application/json',
-    options?: HttpClientOptions
+    options?: HttpClientOptions,
   ): Observable<SeedResponseDto | string> {
-    const headers = options?.headers instanceof HttpHeaders
-      ? options.headers.set('Accept', accept)
-      : { ...(options?.headers ?? {}), Accept: accept };
+    const headers =
+      options?.headers instanceof HttpHeaders
+        ? options.headers.set('Accept', accept)
+        : { ...(options?.headers ?? {}), Accept: accept };
 
     if (accept.includes('json') || accept.includes('+json')) {
       return this.http.put<SeedResponseDto>(`/api/Seeds/${id}`, updateSeedDto, {
         ...options,
         responseType: 'json',
         headers,
-
-
       });
     } else if (accept.startsWith('text/') || accept.includes('xml')) {
       return this.http.put(`/api/Seeds/${id}`, updateSeedDto, {
         ...options,
         responseType: 'text',
         headers,
-
-
       }) as Observable<string>;
     }
 
     return this.http.put<SeedResponseDto>(`/api/Seeds/${id}`, updateSeedDto, {
-        ...options,
-        responseType: 'json',
-        headers,
-
-
-      });
+      ...options,
+      responseType: 'json',
+      headers,
+    });
   }
- deleteApiSeedsId<TData = void>(id: string, options?: HttpClientBodyOptions): Observable<TData>;
- deleteApiSeedsId<TData = void>(id: string, options?: HttpClientEventOptions): Observable<HttpEvent<TData>>;
- deleteApiSeedsId<TData = void>(id: string, options?: HttpClientResponseOptions): Observable<AngularHttpResponse<TData>>;
+  deleteApiSeedsId<TData = void>(id: string, options?: HttpClientBodyOptions): Observable<TData>;
   deleteApiSeedsId<TData = void>(
-    id: string, options?: HttpClientObserveOptions): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
+    id: string,
+    options?: HttpClientEventOptions,
+  ): Observable<HttpEvent<TData>>;
+  deleteApiSeedsId<TData = void>(
+    id: string,
+    options?: HttpClientResponseOptions,
+  ): Observable<AngularHttpResponse<TData>>;
+  deleteApiSeedsId<TData = void>(
+    id: string,
+    options?: HttpClientObserveOptions,
+  ): Observable<TData | HttpEvent<TData> | AngularHttpResponse<TData>> {
     if (options?.observe === 'events') {
-      return this.http.delete<TData>(
-      `/api/Seeds/${id}`,{
+      return this.http.delete<TData>(`/api/Seeds/${id}`, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'events',
-      }
-    );
+      });
     }
 
     if (options?.observe === 'response') {
-      return this.http.delete<TData>(
-      `/api/Seeds/${id}`,{
+      return this.http.delete<TData>(`/api/Seeds/${id}`, {
         ...(options as Omit<NonNullable<typeof options>, 'observe'>),
         observe: 'response',
-      }
-    );
+      });
     }
 
-    return this.http.delete<TData>(
-      `/api/Seeds/${id}`,{
-        ...(options as Omit<NonNullable<typeof options>, 'observe'>),
-        observe: 'body',
-      }
-    );
+    return this.http.delete<TData>(`/api/Seeds/${id}`, {
+      ...(options as Omit<NonNullable<typeof options>, 'observe'>),
+      observe: 'body',
+    });
   }
-};
+}
 
-export type GetApiSeedsClientResult = NonNullable<string | SeedResponseDto[]>
-export type PostApiSeedsClientResult = NonNullable<string | SeedResponseDto>
-export type GetApiSeedsIdClientResult = NonNullable<string | SeedResponseDto>
-export type PutApiSeedsIdClientResult = NonNullable<string | SeedResponseDto>
-export type DeleteApiSeedsIdClientResult = NonNullable<void>
+export type GetApiSeedsClientResult = NonNullable<string | SeedResponseDto[]>;
+export type PostApiSeedsClientResult = NonNullable<string | SeedResponseDto>;
+export type GetApiSeedsIdClientResult = NonNullable<string | SeedResponseDto>;
+export type PutApiSeedsIdClientResult = NonNullable<string | SeedResponseDto>;
+export type DeleteApiSeedsIdClientResult = NonNullable<void>;

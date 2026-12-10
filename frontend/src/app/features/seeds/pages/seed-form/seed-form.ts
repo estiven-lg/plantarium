@@ -7,6 +7,7 @@ import { SeedFormSkeleton } from '@features/seeds/components/seed-form-skeleton/
 import { SeedDeleteModal } from '@features/seeds/components/seed-delete-modal/seed-delete-modal';
 import { ToastService } from '@core/services/toast.service';
 import { BreakpointService } from '@core/services/breakpoint.service';
+import { ImagePreview } from '@shared/components/image-preview/image-preview';
 
 @Component({
   selector: 'app-seed-form',
@@ -17,6 +18,7 @@ import { BreakpointService } from '@core/services/breakpoint.service';
     LucideAngularModule,
     SeedFormSkeleton,
     SeedDeleteModal,
+    ImagePreview,
   ],
   templateUrl: './seed-form.html',
 })
@@ -35,6 +37,7 @@ export class SeedForm implements OnInit {
 
   showDeleteModal = signal<boolean>(false);
   isDeleting = signal<boolean>(false);
+  previewImageUrl = signal<string | null>(null);
 
   id = input.required<string>();
   isSubmitting = signal<boolean>(false);
@@ -44,6 +47,7 @@ export class SeedForm implements OnInit {
   form = this.fb.group({
     name: ['', [Validators.required, Validators.minLength(3)]],
     description: ['', []],
+    imageUrl: ['', []],
   });
 
   ngOnInit(): void {
@@ -57,7 +61,9 @@ export class SeedForm implements OnInit {
           this.form.patchValue({
             name: seed.name ?? '',
             description: seed.description ?? '',
+            imageUrl: seed.imageUrl ?? '',
           });
+          this.previewImageUrl.set(seed.imageUrl ?? null);
           this.isLoading.set(false);
         },
         error: (err) => {
@@ -120,5 +126,10 @@ export class SeedForm implements OnInit {
         this.toast.error('Error al eliminar la semilla. Por favor, inténtalo de nuevo.');
       },
     });
+  }
+
+  onBlurImageUrl(): void {
+    const imageUrl = this.form.get('imageUrl')?.value;
+    this.previewImageUrl.set(imageUrl || null);
   }
 }

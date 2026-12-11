@@ -71,5 +71,9 @@ jobs:
                 ./migrations/migrate-seeds --connection \"\$ConnectionStrings__PlantariumDatabase\" && \
                 ./migrations/migrate-fruits --connection \"\$ConnectionStrings__PlantariumDatabase\" && \
                 ./migrations/migrate-plants --connection \"\$ConnectionStrings__PlantariumDatabase\""
-            docker compose -f compose.prod.yaml up -d --remove-orphans
+            docker compose -f compose.prod.yaml up -d --remove-orphans --wait --wait-timeout 150 || {
+              docker compose -f compose.prod.yaml ps
+              docker compose -f compose.prod.yaml logs backend --tail=100
+              exit 1
+            }
             docker image prune -f

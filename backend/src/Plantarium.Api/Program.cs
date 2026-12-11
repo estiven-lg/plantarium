@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-
 using Plantarium.Api.Middleware;
 using Plantarium.Modules.Fruits.Extensions;
 using Plantarium.Modules.Fruits.Infrastructure.Persistence;
@@ -16,9 +15,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("allowDev", policy =>
     {
-        policy.WithOrigins("http://localhost:4200")
-              .AllowAnyHeader()
-              .AllowAnyMethod();
+        policy.WithOrigins("http://localhost:4200").AllowAnyHeader().AllowAnyMethod();
     });
 });
 
@@ -28,18 +25,14 @@ builder.Services.AddOpenApi();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-
 // Database
 var connectionString = builder.Configuration.GetConnectionString("PlantariumDatabase");
 
-builder.Services.AddDbContext<PlantDbContext>(options =>
-    options.UseNpgsql(connectionString));
+builder.Services.AddDbContext<PlantDbContext>(options => options.UseNpgsql(connectionString));
 
-builder.Services.AddDbContext<FruitDbContext>(options =>
-    options.UseNpgsql(connectionString));
+builder.Services.AddDbContext<FruitDbContext>(options => options.UseNpgsql(connectionString));
 
-builder.Services.AddDbContext<SeedDbContext>(options =>
-    options.UseNpgsql(connectionString));
+builder.Services.AddDbContext<SeedDbContext>(options => options.UseNpgsql(connectionString));
 
 // middlewares
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
@@ -50,6 +43,19 @@ builder.Services.AddPlantsModule();
 builder.Services.AddFruitsModule();
 builder.Services.AddSeedsModule();
 builder.Services.AddSharedModule();
+
+// healthcheck
+builder
+    .Services.AddHealthChecks()
+    .AddNpgSql(
+        sp =>
+            sp.GetRequiredService<IConfiguration>().GetConnectionString("PlantariumDatabase")
+            ?? throw new InvalidOperationException(
+                "Connection string 'PlantariumDatabase' is not found."
+            ),
+        name: "postgres",
+        tags: new[] { "db" }
+    );
 
 var app = builder.Build();
 
@@ -66,9 +72,11 @@ app.UseExceptionHandler();
 
 app.UseHttpsRedirection();
 
+app.MapHealthChecks("/health").AllowAnonymous();
+app.MapHealthChecks("api/health").AllowAnonymous();
+
 app.MapControllers();
 
 app.Run();
-
 
 public partial class Program { }

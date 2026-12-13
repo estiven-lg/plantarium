@@ -31,5 +31,6 @@
     <ProjectReference Include="..\Modules\Fruits\Plantarium.Modules.Fruits.csproj" />
     <ProjectReference Include="..\Modules\Seeds\Plantarium.Modules.Seeds.csproj" />
     <ProjectReference Include="..\Modules\Shared\Plantarium.Modules.Shared.csproj" />
+    <ProjectReference Include="..\Modules\Auth\Plantarium.Modules.Auth.csproj" />
   </ItemGroup>
 </Project>

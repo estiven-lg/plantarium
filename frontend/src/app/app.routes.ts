@@ -20,6 +20,10 @@ export const routes: Routes = [
     loadChildren: () => import('./features/seeds/seeds.routes').then((m) => m.SEEDS_ROUTES),
   },
   {
+    path: 'auth',
+    loadChildren: () => import('./features/auth/auth.routes').then((m) => m.AUTH_ROUTES),
+  },
+  {
     path: '**',
     redirectTo: 'fruits',
   },

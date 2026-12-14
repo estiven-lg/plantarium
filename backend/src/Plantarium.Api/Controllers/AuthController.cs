@@ -19,7 +19,7 @@ public class AuthController(IAuthService auth) : ControllerBase
         if (result is null)
             return BadRequest(new { errors });
 
-        return Ok(result);
+        return Ok(new { result });
     }
 
     [HttpPost("sign-in")]
@@ -28,7 +28,9 @@ public class AuthController(IAuthService auth) : ControllerBase
     public async Task<ActionResult<AuthResponse>> Login(LoginRequest request)
     {
         var result = await auth.LoginAsync(request);
-        return result is null ? Unauthorized() : Ok(result);
+        if (result is null)
+            return Unauthorized();
+        return Ok(result);
     }
 
     [HttpPost("sign-out")]
@@ -59,4 +61,3 @@ public class AuthController(IAuthService auth) : ControllerBase
             }
         );
 }
-

@@ -1,0 +1,71 @@
+@if (isLoggedIn() && user(); as currentUser) {
+  <div class="relative">
+    <button
+      type="button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="isMenuOpen()"
+      aria-haspopup="menu"
+      class="bg-surface/90 border-primary/20 hover:border-primary/40 focus-visible:ring-primary flex cursor-pointer items-center gap-2 rounded-full border py-1 pr-2.5 pl-1.5 shadow-xs transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+    >
+      <span
+        class="bg-primary/15 text-primary flex h-7 w-7 items-center justify-center rounded-full"
+        aria-hidden="true"
+      >
+        <lucide-icon [img]="UserIcon" class="h-4 w-4" />
+      </span>
+      <span class="text-text max-w-32 truncate text-sm font-medium">
+        {{ displayName() }}
+      </span>
+      <lucide-icon
+        [img]="ChevronDownIcon"
+        class="text-text/70 h-4 w-4 transition-transform duration-200"
+        [class.rotate-180]="isMenuOpen()"
+      />
+    </button>
+
+    @if (isMenuOpen()) {
+      <div
+        role="menu"
+        aria-label="Menú de usuario"
+        class="bg-surface border-primary/15 absolute right-0 z-30 mt-2 w-56 overflow-hidden rounded-xl border py-1 shadow-lg"
+      >
+        <div class="border-primary/10 border-b px-4 py-2.5">
+          <p class="text-text truncate text-sm font-semibold">{{ displayName() }}</p>
+          @if (currentUser.email) {
+            <p class="text-text/65 truncate text-xs">{{ currentUser.email }}</p>
+          }
+        </div>
+
+        <button
+          type="button"
+          role="menuitem"
+          (click)="closeMenu()"
+          class="text-text hover:bg-primary/10 flex w-full cursor-pointer items-center gap-2.5 px-4 py-2 text-left text-sm transition-colors"
+        >
+          <lucide-icon [img]="UserIcon" class="text-primary h-4 w-4" />
+          <span>Mi usuario</span>
+        </button>
+
+        <div class="border-primary/10 my-1 border-t"></div>
+
+        <button
+          type="button"
+          role="menuitem"
+          (click)="logout()"
+          class="text-text hover:bg-primary/10 flex w-full cursor-pointer items-center gap-2.5 px-4 py-2 text-left text-sm font-medium transition-colors"
+        >
+          <lucide-icon [img]="LogOutIcon" class="text-primary h-4 w-4" />
+          <span>Cerrar sesión</span>
+        </button>
+      </div>
+    }
+  </div>
+} @else {
+  <a
+    routerLink="/auth/sign-in"
+    class="bg-primary text-surface hover:bg-primary-dark focus-visible:ring-primary inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold shadow-xs transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+  >
+    <lucide-icon [img]="LogInIcon" class="h-4 w-4" />
+    <span>Iniciar sesión</span>
+  </a>
+}

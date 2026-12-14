@@ -5,12 +5,17 @@
  * OpenAPI spec version: 1.0
  */
 
+export * from './authResponse';
+export * from './authResult';
 export * from './createFruitDto';
 export * from './createPlantDto';
 export * from './createSeedDto';
 export * from './fruitResponseDto';
+export * from './loginRequest';
 export * from './plantResponseDto';
+export * from './registerRequest';
 export * from './seedResponseDto';
 export * from './updateFruitDto';
 export * from './updatePlantDto';
 export * from './updateSeedDto';
+export * from './userDto';

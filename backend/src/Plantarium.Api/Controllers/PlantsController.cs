@@ -1,7 +1,10 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize(Roles = "Admin")]
+
 public class PlantsController : ControllerBase
 {
     private readonly IPlantService _plantService;
@@ -12,6 +15,7 @@ public class PlantsController : ControllerBase
     }
 
     [HttpGet]
+    [AllowAnonymous]
     [Produces("application/json")]
     public async Task<ActionResult<IEnumerable<PlantResponseDto>>> GetAll()
     {
@@ -20,6 +24,7 @@ public class PlantsController : ControllerBase
     }
 
     [HttpGet("{id}")]
+    [AllowAnonymous]
     [Produces("application/json")]
     public async Task<ActionResult<PlantResponseDto>> GetById(Guid id)
     {

@@ -10,9 +10,10 @@ namespace Plantarium.Api.Controllers;
 [Route("api/auth")]
 public class AuthController(IAuthService auth) : ControllerBase
 {
-    [HttpPost("register")]
+    [HttpPost("sign-up")]
     [AllowAnonymous]
-    public async Task<IActionResult> Register(RegisterRequest request)
+    [Produces("application/json")]
+    public async Task<ActionResult<AuthResponse>> Register(RegisterRequest request)
     {
         var (result, errors) = await auth.RegisterAsync(request);
         if (result is null)
@@ -21,16 +22,18 @@ public class AuthController(IAuthService auth) : ControllerBase
         return Ok(result);
     }
 
-    [HttpPost("login")]
+    [HttpPost("sign-in")]
     [AllowAnonymous]
-    public async Task<IActionResult> Login(LoginRequest request)
+    [Produces("application/json")]
+    public async Task<ActionResult<AuthResponse>> Login(LoginRequest request)
     {
         var result = await auth.LoginAsync(request);
         return result is null ? Unauthorized() : Ok(result);
     }
 
-    [HttpPost("logout")]
+    [HttpPost("sign-out")]
     [Authorize]
+    [Produces("application/json")]
     public IActionResult Logout()
     {
         var jti = User.FindFirstValue("jti");
@@ -44,11 +47,16 @@ public class AuthController(IAuthService auth) : ControllerBase
 
     [HttpGet("me")]
     [Authorize]
-    public IActionResult Me() => Ok(new
-    {
-        id = User.FindFirstValue("sub"),
-        username = User.FindFirstValue("name"),
-        email = User.FindFirstValue("email"),
-        roles = User.FindAll("role").Select(c => c.Value)
-    });
+    [Produces("application/json")]
+    public ActionResult<UserDto> Me() =>
+        Ok(
+            new
+            {
+                id = User.FindFirstValue("sub"),
+                username = User.FindFirstValue("name"),
+                email = User.FindFirstValue("email"),
+                roles = User.FindAll("role").Select(c => c.Value),
+            }
+        );
 }
+

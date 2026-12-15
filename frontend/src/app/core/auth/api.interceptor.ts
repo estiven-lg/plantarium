@@ -6,13 +6,13 @@ import { environment } from 'src/environments/environment';
 export const apiInterceptor: HttpInterceptorFn = (req, next) => {
   const url = req.url.startsWith('http') ? req.url : `${environment.apiUrl}${req.url}`;
   const auth = inject(AuthServices);
-  const token = auth.token();
 
   const setHeaders: Record<string, string> = {
     'X-App-Name': 'Plantarium-Web',
     'Accept-Language': 'es-GT',
   };
 
+  const token = auth.token();
   if (token) {
     setHeaders['Authorization'] = `Bearer ${token}`;
   }

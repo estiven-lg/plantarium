@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthResponse } from '@core/api/models';
 import { AuthServices } from '@features/auth/services/auth.service';
 import {
@@ -23,6 +23,7 @@ import {
 export class SignIn {
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly authService = inject(AuthServices);
+  private router = inject(Router);
 
   readonly isSubmitting = signal(false);
   readonly errorMessage = signal<string | null>(null);
@@ -61,6 +62,7 @@ export class SignIn {
       next: (user: AuthResponse) => {
         console.log('Login successful:', user);
         this.isSubmitting.set(false);
+        this.router.navigate(['/']);
         // Handle successful login, e.g., navigate to a different page
       },
       error: (error) => {

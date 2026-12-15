@@ -6,7 +6,7 @@ import {
   ValidationErrors,
   Validators,
 } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthServices } from '@features/auth/services/auth.service';
 import {
   AlertCircle,
@@ -35,6 +35,7 @@ function passwordsMatchValidator(control: AbstractControl): ValidationErrors | n
 export class SignUp {
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly authService = inject(AuthServices);
+  private router = inject(Router);
 
   readonly isSubmitting = signal(false);
   readonly errorMessage = signal<string | null>(null);
@@ -83,6 +84,7 @@ export class SignUp {
       next: (user) => {
         console.log('Sign up successful:', user);
         this.isSubmitting.set(false);
+        this.router.navigate(['/']);
         // Handle successful sign-up, e.g., navigate to a different page
       },
       error: (error) => {

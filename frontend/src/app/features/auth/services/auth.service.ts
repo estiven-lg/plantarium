@@ -1,5 +1,4 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { Router } from '@angular/router';
 import { AuthService as OrvalSeedsApi } from '@core/api/endpoints/auth/auth.service';
 import { LoginRequest, RegisterRequest } from '@core/api/models';
 import { AuthResponse } from '@core/api/models/authResponse';
@@ -15,7 +14,6 @@ const USER_KEY = 'auth_user';
 @Injectable({ providedIn: 'root' })
 export class AuthServices {
   private api = inject(OrvalSeedsApi);
-  private router = inject(Router);
 
   private _token = signal<string | null>(localStorage.getItem(TOKEN_KEY));
   private _user = signal<User | null>(this.loadUser());
@@ -43,7 +41,6 @@ export class AuthServices {
     localStorage.removeItem(USER_KEY);
     this._token.set(null);
     this._user.set(null);
-    this.router.navigate(['/sign-in']);
   }
 
   private setSession(res: AuthResponse) {

@@ -10,6 +10,8 @@ COPY backend/src/Plantarium.Api/Plantarium.Api.csproj ./backend/src/Plantarium.A
 COPY backend/src/Modules/Seeds/Plantarium.Modules.Seeds.csproj ./backend/src/Modules/Seeds/
 COPY backend/src/Modules/Fruits/Plantarium.Modules.Fruits.csproj ./backend/src/Modules/Fruits/
 COPY backend/src/Modules/Plants/Plantarium.Modules.Plants.csproj ./backend/src/Modules/Plants/
+COPY backend/src/Modules/Auth/Plantarium.Modules.Auth.csproj ./backend/src/Modules/Auth/
+
 COPY backend/src/Modules/Shared/Plantarium.Modules.Shared.csproj ./backend/src/Modules/Shared/
 COPY backend/tests/ArchitectureTests/ArchitectureTests.csproj ./backend/tests/ArchitectureTests/
 COPY backend/tests/UnitTests/UnitTests.csproj ./backend/tests/UnitTests/
@@ -22,13 +24,15 @@ COPY backend/ ./backend/
 # --- Publish (corre en paralelo con bundles) ---
 FROM restore AS publish
 RUN dotnet publish backend/src/Plantarium.Api/Plantarium.Api.csproj \
-    -c Release -o /app/publish --no-restore
+    -c Release -o /app/publish --no-restore \
+    -p:OpenApiGenerateDocumentsOnBuild=false
 
 # --- Migration bundles (corre en paralelo con publish) ---
 FROM restore AS bundles
-RUN dotnet ef migrations bundle --project backend/src/Modules/Seeds/Plantarium.Modules.Seeds.csproj --startup-project backend/src/Plantarium.Api/Plantarium.Api.csproj --context SeedDbContext --configuration Release -r linux-x64 -o /app/migrations/migrate-seeds
+RUN dotnet ef migrations bundle --project backend/src/Modules/Seeds/Plantarium.Modules.Seeds.csproj --startup-project backend/src/Plantarium.Api/Plantarium.Api.csproj --context SeedDbContext --configuration Release -r linux-x64 -o /app/migrations/migrate-seeds --verbose
 RUN dotnet ef migrations bundle --project backend/src/Modules/Fruits/Plantarium.Modules.Fruits.csproj --startup-project backend/src/Plantarium.Api/Plantarium.Api.csproj --context FruitDbContext --configuration Release -r linux-x64 -o /app/migrations/migrate-fruits
 RUN dotnet ef migrations bundle --project backend/src/Modules/Plants/Plantarium.Modules.Plants.csproj --startup-project backend/src/Plantarium.Api/Plantarium.Api.csproj --context PlantDbContext --configuration Release -r linux-x64 -o /app/migrations/migrate-plants
+RUN dotnet ef migrations bundle --project backend/src/Modules/Auth/Plantarium.Modules.Auth.csproj --startup-project backend/src/Plantarium.Api/Plantarium.Api.csproj --context AuthDbContext --configuration Release -r linux-x64 -o /app/migrations/migrate-auth
 
 # --- Runtime final ---
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime

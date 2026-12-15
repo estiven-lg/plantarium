@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from '@core/guards/auth.guard';
 
 export const PLANTS_ROUTES: Routes = [
   {
@@ -8,6 +9,7 @@ export const PLANTS_ROUTES: Routes = [
   },
   {
     path: ':id',
+    canActivate: [authGuard],
     loadComponent: () => import('./pages/plant-form/plant-form').then((m) => m.PlantForm),
     title: 'Edit Plant',
   },

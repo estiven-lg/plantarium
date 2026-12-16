@@ -70,7 +70,8 @@ jobs:
             docker compose -f compose.prod.yaml run --rm --entrypoint "" backend sh -c "\
                 ./migrations/migrate-seeds --connection \"\$ConnectionStrings__PlantariumDatabase\" && \
                 ./migrations/migrate-fruits --connection \"\$ConnectionStrings__PlantariumDatabase\" && \
-                ./migrations/migrate-plants --connection \"\$ConnectionStrings__PlantariumDatabase\""
+                ./migrations/migrate-plants --connection \"\$ConnectionStrings__PlantariumDatabase\" && \
+                ./migrations/migrate-auth --connection \"\$ConnectionStrings__PlantariumDatabase\""
             docker compose -f compose.prod.yaml up -d --remove-orphans --wait --wait-timeout 150 || {
               docker compose -f compose.prod.yaml ps
               docker compose -f compose.prod.yaml logs backend --tail=100

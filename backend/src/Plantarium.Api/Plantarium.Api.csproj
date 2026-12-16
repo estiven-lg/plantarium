@@ -6,7 +6,8 @@
     <UserSecretsId>b2f0fd22-2e6d-4964-a5c9-710e6f852375</UserSecretsId>
     <!-- Open API -->
     <OpenApiGenerateDocuments>true</OpenApiGenerateDocuments>
-    <OpenApiGenerateDocumentsOnBuild>true</OpenApiGenerateDocumentsOnBuild>
+    <OpenApiGenerateDocumentsOnBuild>false</OpenApiGenerateDocumentsOnBuild>
+    <OpenApiGenerateDocumentsOnBuild Condition="'$(Configuration)' != 'Debug'">false</OpenApiGenerateDocumentsOnBuild>
     <OpenApiDocumentsDirectory>.</OpenApiDocumentsDirectory>
   </PropertyGroup>
 
@@ -17,13 +18,15 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.Extensions.ApiDescription.Server" Version="10.0.14">
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-      <PrivateAssets>all</PrivateAssets>
-    </PackageReference>
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.3.1" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="9.0.21" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <PackageReference Include="Microsoft.Extensions.ApiDescription.Server" Version="10.0.14">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
   </ItemGroup>
 
   <ItemGroup>
@@ -31,5 +34,6 @@
     <ProjectReference Include="..\Modules\Fruits\Plantarium.Modules.Fruits.csproj" />
     <ProjectReference Include="..\Modules\Seeds\Plantarium.Modules.Seeds.csproj" />
     <ProjectReference Include="..\Modules\Shared\Plantarium.Modules.Shared.csproj" />
+    <ProjectReference Include="..\Modules\Auth\Plantarium.Modules.Auth.csproj" />
   </ItemGroup>
 </Project>

@@ -20,6 +20,11 @@ services:
     build:
       context: .
       dockerfile: docker/backend/Dockerfile.prod
+      args:
+        Jwt__Key: ${JWT_KEY}
+        Admin__Username: ${ADMIN_USERNAME}
+        Admin__Email: ${ADMIN_EMAIL}
+        Admin__Password: ${ADMIN_PASSWORD}
     restart: always
     depends_on:
       postgres:
@@ -33,6 +38,10 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       ConnectionStrings__PlantariumDatabase: Host=postgres;Port=5432;Database=${DB_NAME};Username=${DB_USER};Password=${DB_PASSWORD}
+      Jwt__Key: ${JWT_KEY}
+      Admin__Username: ${ADMIN_USERNAME}
+      Admin__Email: ${ADMIN_EMAIL}
+      Admin__Password: ${ADMIN_PASSWORD}
 
   frontend:
     container_name: plantarium_frontend_stage

@@ -1,9 +1,10 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-
 using Plantarium.Modules.Fruits.Application.Interfaces;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize(Roles = "Admin")]
 public class FruitsController : ControllerBase
 {
     private readonly IFruitService _fruitService;
@@ -14,6 +15,7 @@ public class FruitsController : ControllerBase
     }
 
     [HttpGet]
+    [AllowAnonymous]
     [Produces("application/json")]
     public async Task<ActionResult<IEnumerable<FruitResponseDto>>> GetAll()
     {
@@ -22,6 +24,7 @@ public class FruitsController : ControllerBase
     }
 
     [HttpGet("{id}")]
+    [AllowAnonymous]
     [Produces("application/json")]
     public async Task<ActionResult<FruitResponseDto>> GetById(Guid id)
     {

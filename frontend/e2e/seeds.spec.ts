@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { seedAuthSession } from './api-mock/auth.api.mock';
 import seedsApiMock from './api-mock/seeds.api.mock';
 
 test.describe('Módulo de Semillas - Flujo E2E', () => {
@@ -18,6 +19,7 @@ test.describe('Módulo de Semillas - Flujo E2E', () => {
   });
 
   test('debe validar el nombre obligatorio y crear una nueva semilla', async ({ page }) => {
+    await seedAuthSession(page);
     await seedsApiMock(page);
     await page.goto('/seeds');
 
@@ -37,6 +39,7 @@ test.describe('Módulo de Semillas - Flujo E2E', () => {
   });
 
   test('debe editar una semilla existente', async ({ page }) => {
+    await seedAuthSession(page);
     await seedsApiMock(page);
     await page.goto('/seeds');
 
@@ -52,6 +55,7 @@ test.describe('Módulo de Semillas - Flujo E2E', () => {
   });
 
   test('debe eliminar una semilla con confirmación', async ({ page }) => {
+    await seedAuthSession(page);
     await seedsApiMock(page);
     await page.goto('/seeds');
 

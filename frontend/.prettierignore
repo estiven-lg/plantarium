@@ -2,5 +2,5 @@ dist/
 .angular/
 node_modules/
 coverage/
-src/app/api/
+src/app/core/api/**
 e2e/**

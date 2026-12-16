@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from '@core/guards/auth.guard';
 
 export const FRUITS_ROUTES: Routes = [
   {
@@ -8,6 +9,7 @@ export const FRUITS_ROUTES: Routes = [
   },
   {
     path: ':id',
+    canActivate: [authGuard],
     loadComponent: () => import('./pages/fruit-form/fruit-form').then((m) => m.FruitForm),
     title: 'Edit Fruit',
   },

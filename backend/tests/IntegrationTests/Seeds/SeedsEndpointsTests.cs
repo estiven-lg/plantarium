@@ -7,10 +7,12 @@ namespace IntegrationTests.Seeds;
 
 public class SeedsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
 {
+    private readonly PlantariumWebAppFactory _factory;
     private readonly HttpClient _client;
 
     public SeedsEndpointsTests(PlantariumWebAppFactory factory)
     {
+        _factory = factory;
         _client = factory.CreateClient();
     }
 
@@ -25,7 +27,8 @@ public class SeedsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
         };
 
         // Act
-        var response = await _client.PostAsJsonAsync("/api/seeds", newSeed);
+        var adminClient = await _factory.CreateAdminClientAsync();
+        var response = await adminClient.PostAsJsonAsync("/api/seeds", newSeed);
 
         // Assert
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
@@ -51,7 +54,8 @@ public class SeedsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
         };
 
         // Act
-        var response = await _client.PostAsJsonAsync("/api/seeds", newSeed);
+        var adminClient = await _factory.CreateAdminClientAsync();
+        var response = await adminClient.PostAsJsonAsync("/api/seeds", newSeed);
 
         // Assert
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
@@ -96,7 +100,8 @@ public class SeedsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
         };
 
         // Act
-        var response = await _client.PutAsJsonAsync($"/api/seeds/{created.Id}", updateDto);
+        var adminClient = await _factory.CreateAdminClientAsync();
+        var response = await adminClient.PutAsJsonAsync($"/api/seeds/{created.Id}", updateDto);
 
         // Assert
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
@@ -117,7 +122,8 @@ public class SeedsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
         };
 
         // Act
-        var response = await _client.PutAsJsonAsync($"/api/seeds/{Guid.NewGuid()}", updateDto);
+        var adminClient = await _factory.CreateAdminClientAsync();
+        var response = await adminClient.PutAsJsonAsync($"/api/seeds/{Guid.NewGuid()}", updateDto);
 
         // Assert
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
@@ -130,7 +136,8 @@ public class SeedsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
         var created = await CreateTestSeedAsync("Semilla de Lechuga");
 
         // Act
-        var deleteResponse = await _client.DeleteAsync($"/api/seeds/{created.Id}");
+        var adminClient = await _factory.CreateAdminClientAsync();
+        var deleteResponse = await adminClient.DeleteAsync($"/api/seeds/{created.Id}");
 
         // Assert
         Assert.Equal(HttpStatusCode.NoContent, deleteResponse.StatusCode);
@@ -142,10 +149,31 @@ public class SeedsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
     public async Task DeleteSeed_WhenDoesNotExist_Returns404NotFound()
     {
         // Act
-        var response = await _client.DeleteAsync($"/api/seeds/{Guid.NewGuid()}");
+        var adminClient = await _factory.CreateAdminClientAsync();
+        var response = await adminClient.DeleteAsync($"/api/seeds/{Guid.NewGuid()}");
 
         // Assert
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task MutatingEndpoints_WithoutAuth_Return401Unauthorized()
+    {
+        var postResponse = await _client.PostAsJsonAsync("/api/seeds", new CreateSeedDto
+        {
+            Name = "Sin Auth",
+            Description = "Test",
+        });
+        var putResponse = await _client.PutAsJsonAsync($"/api/seeds/{Guid.NewGuid()}", new UpdateSeedDto
+        {
+            Name = "Sin Auth",
+            Description = "Test",
+        });
+        var deleteResponse = await _client.DeleteAsync($"/api/seeds/{Guid.NewGuid()}");
+
+        Assert.Equal(HttpStatusCode.Unauthorized, postResponse.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, putResponse.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, deleteResponse.StatusCode);
     }
 
     private async Task<SeedResponseDto> CreateTestSeedAsync(string name)
@@ -156,7 +184,8 @@ public class SeedsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
             Description = $"Descripción de {name}",
         };
 
-        var response = await _client.PostAsJsonAsync("/api/seeds", dto);
+        var adminClient = await _factory.CreateAdminClientAsync();
+        var response = await adminClient.PostAsJsonAsync("/api/seeds", dto);
         response.EnsureSuccessStatusCode();
         return (await response.Content.ReadFromJsonAsync<SeedResponseDto>())!;
     }

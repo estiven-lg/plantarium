@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { seedAuthSession } from './api-mock/auth.api.mock';
 import fruitsApiMock from './api-mock/fruits.api.mock';
 
 test.describe('Módulo de Frutas - Flujo E2E', () => {
@@ -18,6 +19,7 @@ test.describe('Módulo de Frutas - Flujo E2E', () => {
   });
 
   test('debe validar campos obligatorios y crear una nueva fruta', async ({ page }) => {
+    await seedAuthSession(page);
     await fruitsApiMock(page);
     await page.goto('/fruits');
 
@@ -43,6 +45,7 @@ test.describe('Módulo de Frutas - Flujo E2E', () => {
   });
 
   test('debe editar una fruta existente', async ({ page }) => {
+    await seedAuthSession(page);
     await fruitsApiMock(page);
     await page.goto('/fruits');
 
@@ -67,6 +70,7 @@ test.describe('Módulo de Frutas - Flujo E2E', () => {
   });
 
   test('debe permitir cancelar y confirmar la eliminación de una fruta', async ({ page }) => {
+    await seedAuthSession(page);
     await fruitsApiMock(page);
     await page.goto('/fruits');
 

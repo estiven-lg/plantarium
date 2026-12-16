@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Plantarium.Api.Middleware;
+using Plantarium.Modules.Auth.Extensions;
+using Plantarium.Modules.Auth.Infrastructure.Persistence;
 using Plantarium.Modules.Fruits.Extensions;
 using Plantarium.Modules.Fruits.Infrastructure.Persistence;
 using Plantarium.Modules.Plants.Extensions;
@@ -34,6 +36,8 @@ builder.Services.AddDbContext<FruitDbContext>(options => options.UseNpgsql(conne
 
 builder.Services.AddDbContext<SeedDbContext>(options => options.UseNpgsql(connectionString));
 
+builder.Services.AddDbContext<AuthDbContext>(options => options.UseNpgsql(connectionString));
+
 // middlewares
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
@@ -43,6 +47,7 @@ builder.Services.AddPlantsModule();
 builder.Services.AddFruitsModule();
 builder.Services.AddSeedsModule();
 builder.Services.AddSharedModule();
+builder.Services.AddAuthModule();
 
 // healthcheck
 builder
@@ -72,8 +77,13 @@ app.UseExceptionHandler();
 
 app.UseHttpsRedirection();
 
+// health checks
 app.MapHealthChecks("/health").AllowAnonymous();
 app.MapHealthChecks("api/health").AllowAnonymous();
+
+// authentication and autorization
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapControllers();
 

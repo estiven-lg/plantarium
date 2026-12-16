@@ -1,15 +1,25 @@
 import { HttpInterceptorFn } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { AuthServices } from '@features/auth/services/auth.service';
 import { environment } from 'src/environments/environment';
 
 export const apiInterceptor: HttpInterceptorFn = (req, next) => {
   const url = req.url.startsWith('http') ? req.url : `${environment.apiUrl}${req.url}`;
+  const auth = inject(AuthServices);
+
+  const setHeaders: Record<string, string> = {
+    'X-App-Name': 'Plantarium-Web',
+    'Accept-Language': 'es-GT',
+  };
+
+  const token = auth.token();
+  if (token) {
+    setHeaders['Authorization'] = `Bearer ${token}`;
+  }
 
   const modifiedReq = req.clone({
     url,
-    setHeaders: {
-      'X-App-Name': 'Plantarium-Web',
-      'Accept-Language': 'es-GT',
-    },
+    setHeaders,
   });
 
   return next(modifiedReq);

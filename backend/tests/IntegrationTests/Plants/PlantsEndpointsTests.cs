@@ -5,10 +5,12 @@ namespace IntegrationTests.Plants;
 
 public class PlantsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
 {
+    private readonly PlantariumWebAppFactory _factory;
     private readonly HttpClient _client;
 
     public PlantsEndpointsTests(PlantariumWebAppFactory factory)
     {
+        _factory = factory;
         _client = factory.CreateClient();
     }
 
@@ -25,7 +27,8 @@ public class PlantsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
         };
 
         // Act
-        var response = await _client.PostAsJsonAsync("/api/plants", newPlant);
+        var adminClient = await _factory.CreateAdminClientAsync();
+        var response = await adminClient.PostAsJsonAsync("/api/plants", newPlant);
 
         // Assert
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
@@ -55,7 +58,8 @@ public class PlantsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
         };
 
         // Act
-        var response = await _client.PostAsJsonAsync("/api/plants", newPlant);
+        var adminClient = await _factory.CreateAdminClientAsync();
+        var response = await adminClient.PostAsJsonAsync("/api/plants", newPlant);
 
         // Assert
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
@@ -100,7 +104,8 @@ public class PlantsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
         };
 
         // Act
-        var response = await _client.PutAsJsonAsync($"/api/plants/{created.Id}", updateDto);
+        var adminClient = await _factory.CreateAdminClientAsync();
+        var response = await adminClient.PutAsJsonAsync($"/api/plants/{created.Id}", updateDto);
 
         // Assert
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
@@ -118,7 +123,8 @@ public class PlantsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
         var created = await CreateTestPlantAsync("Aloe Vera");
 
         // Act
-        var deleteResponse = await _client.DeleteAsync($"/api/plants/{created.Id}");
+        var adminClient = await _factory.CreateAdminClientAsync();
+        var deleteResponse = await adminClient.DeleteAsync($"/api/plants/{created.Id}");
 
         // Assert
         Assert.Equal(HttpStatusCode.NoContent, deleteResponse.StatusCode);
@@ -130,10 +136,33 @@ public class PlantsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
     public async Task DeletePlant_WhenDoesNotExist_Returns404NotFound()
     {
         // Act
-        var response = await _client.DeleteAsync($"/api/plants/{Guid.NewGuid()}");
+        var adminClient = await _factory.CreateAdminClientAsync();
+        var response = await adminClient.DeleteAsync($"/api/plants/{Guid.NewGuid()}");
 
         // Assert
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task MutatingEndpoints_WithoutAuth_Return401Unauthorized()
+    {
+        var postResponse = await _client.PostAsJsonAsync("/api/plants", new CreatePlantDto
+        {
+            Name = "Sin Auth",
+            ScientificName = "No auth",
+            Description = "Test",
+            Price = 1.00m,
+        });
+        var putResponse = await _client.PutAsJsonAsync($"/api/plants/{Guid.NewGuid()}", new UpdatePlantDto
+        {
+            Price = 1.00m,
+            Stock = 1,
+        });
+        var deleteResponse = await _client.DeleteAsync($"/api/plants/{Guid.NewGuid()}");
+
+        Assert.Equal(HttpStatusCode.Unauthorized, postResponse.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, putResponse.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, deleteResponse.StatusCode);
     }
 
     private async Task<PlantResponseDto> CreateTestPlantAsync(string name)
@@ -146,7 +175,8 @@ public class PlantsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
             Price = 18.00m,
         };
 
-        var response = await _client.PostAsJsonAsync("/api/plants", dto);
+        var adminClient = await _factory.CreateAdminClientAsync();
+        var response = await adminClient.PostAsJsonAsync("/api/plants", dto);
         response.EnsureSuccessStatusCode();
         return (await response.Content.ReadFromJsonAsync<PlantResponseDto>())!;
     }

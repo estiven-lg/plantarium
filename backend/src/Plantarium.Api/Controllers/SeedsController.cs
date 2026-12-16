@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 using Plantarium.Modules.Seeds.Application.DTOs;
@@ -5,6 +6,7 @@ using Plantarium.Modules.Seeds.Application.Interfaces;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize(Roles = "Admin")]
 public class SeedsController : ControllerBase
 {
     private readonly ISeedService _seedService;
@@ -15,6 +17,7 @@ public class SeedsController : ControllerBase
     }
 
     [HttpGet]
+    [AllowAnonymous]
     public async Task<ActionResult<IEnumerable<SeedResponseDto>>> GetAll(CancellationToken cancellationToken)
     {
         var seeds = await _seedService.GetAllAsync(cancellationToken);
@@ -22,6 +25,7 @@ public class SeedsController : ControllerBase
     }
 
     [HttpGet("{id}")]
+    [AllowAnonymous]
     public async Task<ActionResult<SeedResponseDto>> GetById(Guid id, CancellationToken cancellationToken)
     {
         var seed = await _seedService.GetByIdAsync(id, cancellationToken);

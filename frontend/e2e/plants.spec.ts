@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { seedAuthSession } from './api-mock/auth.api.mock';
 import plantsApiMock from './api-mock/plants.api.mock';
 
 test.describe('Módulo de Plantas - Flujo E2E', () => {
@@ -18,6 +19,7 @@ test.describe('Módulo de Plantas - Flujo E2E', () => {
   });
 
   test('debe validar campos obligatorios y crear una nueva planta', async ({ page }) => {
+    await seedAuthSession(page);
     await plantsApiMock(page);
     await page.goto('/plants');
 
@@ -40,6 +42,7 @@ test.describe('Módulo de Plantas - Flujo E2E', () => {
   });
 
   test('debe editar una planta existente', async ({ page }) => {
+    await seedAuthSession(page);
     await plantsApiMock(page);
     await page.goto('/plants');
 
@@ -56,6 +59,7 @@ test.describe('Módulo de Plantas - Flujo E2E', () => {
   });
 
   test('debe eliminar una planta con confirmación', async ({ page }) => {
+    await seedAuthSession(page);
     await plantsApiMock(page);
     await page.goto('/plants');
 

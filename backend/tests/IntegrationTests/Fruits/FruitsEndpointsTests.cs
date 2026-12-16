@@ -7,10 +7,12 @@ namespace IntegrationTests.Fruits;
 
 public class FruitsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
 {
+    private readonly PlantariumWebAppFactory _factory;
     private readonly HttpClient _client;
 
     public FruitsEndpointsTests(PlantariumWebAppFactory factory)
     {
+        _factory = factory;
         _client = factory.CreateClient();
     }
 
@@ -28,7 +30,8 @@ public class FruitsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
         };
 
         // Act
-        var response = await _client.PostAsJsonAsync("/api/fruits", newFruit);
+        var adminClient = await _factory.CreateAdminClientAsync();
+        var response = await adminClient.PostAsJsonAsync("/api/fruits", newFruit);
 
         // Assert
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
@@ -59,7 +62,8 @@ public class FruitsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
         };
 
         // Act
-        var response = await _client.PostAsJsonAsync("/api/fruits", newFruit);
+        var adminClient = await _factory.CreateAdminClientAsync();
+        var response = await adminClient.PostAsJsonAsync("/api/fruits", newFruit);
 
         // Assert
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
@@ -104,7 +108,8 @@ public class FruitsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
         };
 
         // Act
-        var response = await _client.PutAsJsonAsync($"/api/fruits/{created.Id}", updateDto);
+        var adminClient = await _factory.CreateAdminClientAsync();
+        var response = await adminClient.PutAsJsonAsync($"/api/fruits/{created.Id}", updateDto);
 
         // Assert
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
@@ -126,7 +131,8 @@ public class FruitsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
         };
 
         // Act
-        var response = await _client.PutAsJsonAsync($"/api/fruits/{Guid.NewGuid()}", updateDto);
+        var adminClient = await _factory.CreateAdminClientAsync();
+        var response = await adminClient.PutAsJsonAsync($"/api/fruits/{Guid.NewGuid()}", updateDto);
 
         // Assert
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
@@ -139,7 +145,8 @@ public class FruitsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
         var created = await CreateTestFruitAsync("Melón");
 
         // Act
-        var deleteResponse = await _client.DeleteAsync($"/api/fruits/{created.Id}");
+        var adminClient = await _factory.CreateAdminClientAsync();
+        var deleteResponse = await adminClient.DeleteAsync($"/api/fruits/{created.Id}");
 
         // Assert
         Assert.Equal(HttpStatusCode.NoContent, deleteResponse.StatusCode);
@@ -151,10 +158,34 @@ public class FruitsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
     public async Task DeleteFruit_WhenDoesNotExist_Returns404NotFound()
     {
         // Act
-        var response = await _client.DeleteAsync($"/api/fruits/{Guid.NewGuid()}");
+        var adminClient = await _factory.CreateAdminClientAsync();
+        var response = await adminClient.DeleteAsync($"/api/fruits/{Guid.NewGuid()}");
 
         // Assert
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task MutatingEndpoints_WithoutAuth_Return401Unauthorized()
+    {
+        var postResponse = await _client.PostAsJsonAsync("/api/fruits", new CreateFruitDto
+        {
+            Name = "Sin Auth",
+            ScientificName = "No auth",
+            Description = "Test",
+            Price = 1.00m,
+            Stock = 1,
+        });
+        var putResponse = await _client.PutAsJsonAsync($"/api/fruits/{Guid.NewGuid()}", new UpdateFruitDto
+        {
+            Price = 1.00m,
+            Stock = 1,
+        });
+        var deleteResponse = await _client.DeleteAsync($"/api/fruits/{Guid.NewGuid()}");
+
+        Assert.Equal(HttpStatusCode.Unauthorized, postResponse.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, putResponse.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, deleteResponse.StatusCode);
     }
 
     private async Task<FruitResponseDto> CreateTestFruitAsync(string name)
@@ -168,7 +199,8 @@ public class FruitsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
             Stock = 10,
         };
 
-        var response = await _client.PostAsJsonAsync("/api/fruits", dto);
+        var adminClient = await _factory.CreateAdminClientAsync();
+        var response = await adminClient.PostAsJsonAsync("/api/fruits", dto);
         response.EnsureSuccessStatusCode();
         return (await response.Content.ReadFromJsonAsync<FruitResponseDto>())!;
     }

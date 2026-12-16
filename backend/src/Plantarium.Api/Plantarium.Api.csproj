@@ -6,7 +6,7 @@
     <UserSecretsId>b2f0fd22-2e6d-4964-a5c9-710e6f852375</UserSecretsId>
     <!-- Open API -->
     <OpenApiGenerateDocuments>true</OpenApiGenerateDocuments>
-    <OpenApiGenerateDocumentsOnBuild>true</OpenApiGenerateDocumentsOnBuild>
+    <OpenApiGenerateDocumentsOnBuild>false</OpenApiGenerateDocumentsOnBuild>
     <OpenApiGenerateDocumentsOnBuild Condition="'$(Configuration)' != 'Debug'">false</OpenApiGenerateDocumentsOnBuild>
     <OpenApiDocumentsDirectory>.</OpenApiDocumentsDirectory>
   </PropertyGroup>

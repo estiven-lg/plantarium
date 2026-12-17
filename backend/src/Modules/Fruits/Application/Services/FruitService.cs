@@ -2,6 +2,7 @@ using Plantarium.Modules.Fruits.Application.Interfaces;
 using Plantarium.Modules.Fruits.Domain.Entities;
 using Plantarium.Modules.Fruits.Domain.Interfaces;
 using Plantarium.Modules.Shared.Application.Interfaces;
+using Plantarium.Modules.Shared.Application.Pagination;
 
 public class FruitService : IFruitService
 {
@@ -57,7 +58,28 @@ public class FruitService : IFruitService
     public async Task<List<FruitResponseDto>> GetAllAsync()
     {
         var fruits = await _repository.GetAllAsync();
-        return fruits.Select(fruit => new FruitResponseDto
+        return fruits.Select(MapToResponseDto).ToList();
+    }
+
+    public async Task<PagedResult<FruitResponseDto>> GetPaginatedAsync(
+        PaginationParams paginationParams,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var fruits = await _repository.GetPaginatedAsync(paginationParams, cancellationToken);
+
+        var totalCount = fruits.Count();
+
+        return new PagedResult<FruitResponseDto>(
+            fruits.Select(MapToResponseDto).ToList(),
+            totalCount,
+            paginationParams.PageNumber,
+            paginationParams.PageSize
+        );
+    }
+
+    private static FruitResponseDto MapToResponseDto(Fruit fruit) =>
+        new()
         {
             Id = fruit.Id,
             Name = fruit.Name,
@@ -66,8 +88,7 @@ public class FruitService : IFruitService
             Price = fruit.Price,
             Stock = fruit.Stock,
             ImageUrl = fruit.ImageUrl ?? string.Empty
-        }).ToList();
-    }
+        };
 
     public async Task<FruitResponseDto?> GetByIdAsync(Guid id)
     {

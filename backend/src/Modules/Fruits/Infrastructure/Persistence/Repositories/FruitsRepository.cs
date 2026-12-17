@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Plantarium.Modules.Fruits.Domain.Entities;
 using Plantarium.Modules.Fruits.Domain.Interfaces;
 using Plantarium.Modules.Fruits.Infrastructure.Persistence;
+using Plantarium.Modules.Shared.Application.Pagination;
 
 namespace Plantarium.Modules.Fruits.Infrastructure.Persistence.Repositories;
 
@@ -24,6 +25,19 @@ public class FruitRepository : IFruitRepository
     public async Task<List<Fruit>> GetAllAsync()
     {
         return await _context.Fruits.ToListAsync();
+    }
+
+    public async Task<IEnumerable<Fruit>> GetPaginatedAsync(
+        PaginationParams paginationParams,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return await _context
+            .Fruits.AsNoTracking()
+            .OrderBy(f => f.Id)
+            .Skip((paginationParams.PageNumber - 1) * paginationParams.PageSize)
+            .Take(paginationParams.PageSize)
+            .ToListAsync(cancellationToken);
     }
 
     public async Task AddAsync(Fruit fruit)

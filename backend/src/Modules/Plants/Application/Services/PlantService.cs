@@ -1,6 +1,7 @@
 using Plantarium.Modules.Plants.Domain.Entities;
 using Plantarium.Modules.Plants.Domain.Interfaces;
 using Plantarium.Modules.Shared.Application.Interfaces;
+using Plantarium.Modules.Shared.Application.Pagination;
 
 namespace Plantarium.Modules.Plants.Application.Services;
 
@@ -53,6 +54,23 @@ public class PlantService : IPlantService
         return plants
             .Select(MapToResponseDto)
             .ToList();
+    }
+
+    public async Task<PagedResult<PlantResponseDto>> GetPaginatedAsync(
+        PaginationParams paginationParams,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var plants = await _repository.GetPaginatedAsync(paginationParams, cancellationToken);
+
+        var totalCount = plants.Count();
+
+        return new PagedResult<PlantResponseDto>(
+            plants.Select(MapToResponseDto).ToList(),
+            totalCount,
+            paginationParams.PageNumber,
+            paginationParams.PageSize
+        );
     }
 
     public async Task<PlantResponseDto?> GetByIdAsync(Guid id)

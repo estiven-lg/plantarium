@@ -1,9 +1,9 @@
-
 using Plantarium.Modules.Seeds.Application.DTOs;
 using Plantarium.Modules.Seeds.Application.Interfaces;
 using Plantarium.Modules.Seeds.Domain.Entities;
 using Plantarium.Modules.Seeds.Domain.Interfaces;
 using Plantarium.Modules.Shared.Application.Interfaces;
+using Plantarium.Modules.Shared.Application.Pagination;
 
 namespace Plantarium.Modules.Seeds.Application.Services;
 
@@ -18,9 +18,12 @@ public class SeedService : ISeedService
         _imageService = imageService;
     }
 
-    public async Task<SeedResponseDto> CreateAsync(CreateSeedDto dto, CancellationToken cancellationToken = default)
+    public async Task<SeedResponseDto> CreateAsync(
+        CreateSeedDto dto,
+        CancellationToken cancellationToken = default
+    )
     {
-        await _imageService.ValidateUrlImageAsync(dto.ImageUrl, cancellationToken);
+        // await _imageService.ValidateUrlImageAsync(dto.ImageUrl, cancellationToken);
 
         var seed = new Seed(dto.Name, dto.Description, dto.ImageUrl);
 
@@ -41,21 +44,30 @@ public class SeedService : ISeedService
         return true;
     }
 
-    public async Task<IEnumerable<SeedResponseDto>> GetAllAsync(CancellationToken cancellationToken = default)
+    public async Task<IEnumerable<SeedResponseDto>> GetAllAsync(
+        CancellationToken cancellationToken = default
+    )
     {
         var seeds = await _seedRepository.GetAllAsync(cancellationToken);
 
         return seeds.Select(MapToResponseDto);
     }
 
-    public async Task<SeedResponseDto?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<SeedResponseDto?> GetByIdAsync(
+        Guid id,
+        CancellationToken cancellationToken = default
+    )
     {
         var seed = await _seedRepository.GetByIdAsync(id, cancellationToken);
 
         return seed is null ? null : MapToResponseDto(seed);
     }
 
-    public async Task<bool> UpdateAsync(Guid id, UpdateSeedDto dto, CancellationToken cancellationToken = default)
+    public async Task<bool> UpdateAsync(
+        Guid id,
+        UpdateSeedDto dto,
+        CancellationToken cancellationToken = default
+    )
     {
         var seed = await _seedRepository.GetByIdAsync(id, cancellationToken);
         if (seed is null)
@@ -74,13 +86,31 @@ public class SeedService : ISeedService
         return true;
     }
 
-    private static SeedResponseDto MapToResponseDto(Seed seed) => new()
+    private static SeedResponseDto MapToResponseDto(Seed seed) =>
+        new()
+        {
+            Id = seed.Id,
+            Name = seed.Name,
+            Description = seed.Description,
+            ImageUrl = seed.ImageUrl ?? string.Empty,
+            CreatedAt = seed.CreatedAt,
+            UpdatedAt = seed.UpdatedAt,
+        };
+
+    public async Task<PagedResult<SeedResponseDto>> GetPaginatedAsync(
+        PaginationParams paginationParams,
+        CancellationToken cancellationToken = default
+    )
     {
-        Id = seed.Id,
-        Name = seed.Name,
-        Description = seed.Description,
-        ImageUrl = seed.ImageUrl ?? string.Empty,
-        CreatedAt = seed.CreatedAt,
-        UpdatedAt = seed.UpdatedAt
-    };
+        var seeds = await _seedRepository.GetPaginatedAsync(paginationParams, cancellationToken);
+
+        var totalCount = seeds.Count();
+
+        return new PagedResult<SeedResponseDto>(
+            seeds.Select(MapToResponseDto).ToList(),
+            totalCount,
+            paginationParams.PageNumber,
+            paginationParams.PageSize
+        );
+    }
 }

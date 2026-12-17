@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-
 using Plantarium.Modules.Seeds.Domain.Entities;
 using Plantarium.Modules.Seeds.Domain.Interfaces;
+using Plantarium.Modules.Shared.Application.Pagination;
 
 namespace Plantarium.Modules.Seeds.Infrastructure.Persistence.Repositories;
 
@@ -40,5 +40,18 @@ public class SeedsRepository : ISeedRepository
     {
         _context.Seeds.Remove(seed);
         await _context.SaveChangesAsync(cancellationToken);
+    }
+
+    public async Task<IEnumerable<Seed>> GetPaginatedAsync(
+        PaginationParams paginationParams,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return await _context
+            .Seeds.AsNoTracking()
+            .OrderBy(s => s.Id)
+            .Skip((paginationParams.PageNumber - 1) * paginationParams.PageSize)
+            .Take(paginationParams.PageSize)
+            .ToListAsync(cancellationToken);
     }
 }

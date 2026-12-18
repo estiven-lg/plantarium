@@ -8,4 +8,6 @@
 export type GetApiSeedsParams = {
   PageNumber?: number;
   PageSize?: number;
+  Search?: string;
+  Sort?: string;
 };

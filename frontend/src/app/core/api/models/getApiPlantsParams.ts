@@ -8,4 +8,6 @@
 export type GetApiPlantsParams = {
   PageNumber?: number;
   PageSize?: number;
+  Search?: string;
+  Sort?: string;
 };

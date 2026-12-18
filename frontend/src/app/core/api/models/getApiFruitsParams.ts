@@ -8,4 +8,6 @@
 export type GetApiFruitsParams = {
   PageNumber?: number;
   PageSize?: number;
+  Search?: string;
+  Sort?: string;
 };

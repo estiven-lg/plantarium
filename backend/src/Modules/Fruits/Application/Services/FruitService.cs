@@ -68,7 +68,7 @@ public class FruitService : IFruitService
     {
         var fruits = await _repository.GetPaginatedAsync(paginationParams, cancellationToken);
 
-        var totalCount = fruits.Count();
+        var totalCount = await _repository.CountAsync(cancellationToken);
 
         return new PagedResult<FruitResponseDto>(
             fruits.Select(MapToResponseDto).ToList(),

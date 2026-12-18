@@ -104,7 +104,7 @@ public class SeedService : ISeedService
     {
         var seeds = await _seedRepository.GetPaginatedAsync(paginationParams, cancellationToken);
 
-        var totalCount = seeds.Count();
+        var totalCount = await _seedRepository.CountAsync();
 
         return new PagedResult<SeedResponseDto>(
             seeds.Select(MapToResponseDto).ToList(),

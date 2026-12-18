@@ -54,4 +54,9 @@ public class SeedsRepository : ISeedRepository
             .Take(paginationParams.PageSize)
             .ToListAsync(cancellationToken);
     }
+
+    public async Task<int> CountAsync(CancellationToken cancellationToken = default)
+    {
+        return await _context.Seeds.CountAsync(cancellationToken);
+    }
 }

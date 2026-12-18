@@ -51,9 +51,7 @@ public class PlantService : IPlantService
     {
         List<Plant> plants = await _repository.GetAllAsync();
 
-        return plants
-            .Select(MapToResponseDto)
-            .ToList();
+        return plants.Select(MapToResponseDto).ToList();
     }
 
     public async Task<PagedResult<PlantResponseDto>> GetPaginatedAsync(
@@ -63,7 +61,7 @@ public class PlantService : IPlantService
     {
         var plants = await _repository.GetPaginatedAsync(paginationParams, cancellationToken);
 
-        var totalCount = plants.Count();
+        var totalCount = await _repository.CountAsync();
 
         return new PagedResult<PlantResponseDto>(
             plants.Select(MapToResponseDto).ToList(),
@@ -114,15 +112,16 @@ public class PlantService : IPlantService
         return MapToResponseDto(plant);
     }
 
-    private static PlantResponseDto MapToResponseDto(Plant plant) => new()
-    {
-        Id = plant.Id,
-        Name = plant.Name,
-        ScientificName = plant.ScientificName,
-        Description = plant.Description,
-        Price = plant.Price,
-        Stock = plant.Stock,
-        CreatedAt = plant.CreatedAt,
-        ImageUrl = plant.ImageUrl ?? string.Empty
-    };
+    private static PlantResponseDto MapToResponseDto(Plant plant) =>
+        new()
+        {
+            Id = plant.Id,
+            Name = plant.Name,
+            ScientificName = plant.ScientificName,
+            Description = plant.Description,
+            Price = plant.Price,
+            Stock = plant.Stock,
+            CreatedAt = plant.CreatedAt,
+            ImageUrl = plant.ImageUrl ?? string.Empty,
+        };
 }

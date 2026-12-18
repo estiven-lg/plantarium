@@ -58,4 +58,9 @@ public class PlantRepository : IPlantRepository
     {
         _context.Plants.Update(plant);
     }
+
+    public async Task<int> CountAsync(CancellationToken cancellationToken = default)
+    {
+        return await _context.Plants.CountAsync(cancellationToken);
+    }
 }

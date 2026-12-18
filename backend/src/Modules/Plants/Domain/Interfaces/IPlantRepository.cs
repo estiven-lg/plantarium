@@ -12,4 +12,5 @@ public interface IPlantRepository
     void Update(Plant plant);
     void Delete(Plant plant);
     Task SaveChangesAsync();
+    Task<int> CountAsync(CancellationToken cancellationToken = default);
 }

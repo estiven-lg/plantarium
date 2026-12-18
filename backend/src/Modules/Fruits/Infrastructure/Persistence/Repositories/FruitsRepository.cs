@@ -1,6 +1,4 @@
-
 using Microsoft.EntityFrameworkCore;
-
 using Plantarium.Modules.Fruits.Domain.Entities;
 using Plantarium.Modules.Fruits.Domain.Interfaces;
 using Plantarium.Modules.Fruits.Infrastructure.Persistence;
@@ -70,5 +68,10 @@ public class FruitRepository : IFruitRepository
     public Task SaveChangesAsync()
     {
         return _context.SaveChangesAsync();
+    }
+
+    public async Task<int> CountAsync(CancellationToken cancellationToken = default)
+    {
+        return await _context.Fruits.CountAsync(cancellationToken);
     }
 }

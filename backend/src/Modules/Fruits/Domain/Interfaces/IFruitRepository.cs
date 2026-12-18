@@ -11,5 +11,6 @@ public interface IFruitRepository
     Task AddAsync(Fruit fruit);
     Task Update(Fruit fruit);
     void Delete(Fruit fruit);
+    Task<int> CountAsync(CancellationToken cancellationToken = default);
     Task SaveChangesAsync();
 }

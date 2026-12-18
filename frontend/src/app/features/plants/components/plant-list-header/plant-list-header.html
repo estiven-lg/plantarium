@@ -1,7 +1,10 @@
 <header class="flex items-center justify-between pb-4">
-  <div>
-    <h2 class="text-primary text-2xl font-bold">Mis Plantas</h2>
-    <p class="text-sm opacity-75">Inventario registrado en Plantarium</p>
+  <div class="flex justify-between w-full items-center">
+    <div>
+      <h2 class="text-primary text-2xl font-bold">Mis Plantas</h2>
+      <p class="text-sm opacity-75">Inventario registrado en Plantarium</p>
+    </div>
+    <app-plants-pagination-control />
   </div>
 
   @if (isLoggedIn()) {

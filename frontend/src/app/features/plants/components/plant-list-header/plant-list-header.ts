@@ -3,9 +3,10 @@ import { RouterLink } from '@angular/router';
 import { BreakpointService } from '@core/services/breakpoint.service';
 import { AuthServices } from '@features/auth/services/auth.service';
 import { LucideAngularModule, Plus } from 'lucide-angular';
+import { PlantsPaginationControl } from '../plants-pagination-control/plants-pagination-control';
 
 @Component({
-  imports: [LucideAngularModule, RouterLink],
+  imports: [LucideAngularModule, RouterLink, PlantsPaginationControl],
   selector: 'app-plant-list-header',
   styleUrl: './plant-list-header.css',
   templateUrl: './plant-list-header.html',

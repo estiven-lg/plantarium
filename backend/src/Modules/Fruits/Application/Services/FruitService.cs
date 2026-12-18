@@ -62,19 +62,19 @@ public class FruitService : IFruitService
     }
 
     public async Task<PagedResult<FruitResponseDto>> GetPaginatedAsync(
-        PaginationParams paginationParams,
+        QueryParams queryParams,
         CancellationToken cancellationToken = default
     )
     {
-        var fruits = await _repository.GetPaginatedAsync(paginationParams, cancellationToken);
+        var fruits = await _repository.GetPaginatedAsync(queryParams, cancellationToken);
 
-        var totalCount = await _repository.CountAsync(cancellationToken);
+        var totalCount = await _repository.CountAsync(queryParams.Search, cancellationToken);
 
         return new PagedResult<FruitResponseDto>(
             fruits.Select(MapToResponseDto).ToList(),
             totalCount,
-            paginationParams.PageNumber,
-            paginationParams.PageSize
+            queryParams.PageNumber,
+            queryParams.PageSize
         );
     }
 

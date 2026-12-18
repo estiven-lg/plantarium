@@ -55,19 +55,19 @@ public class PlantService : IPlantService
     }
 
     public async Task<PagedResult<PlantResponseDto>> GetPaginatedAsync(
-        PaginationParams paginationParams,
+        QueryParams queryParams,
         CancellationToken cancellationToken = default
     )
     {
-        var plants = await _repository.GetPaginatedAsync(paginationParams, cancellationToken);
+        var plants = await _repository.GetPaginatedAsync(queryParams, cancellationToken);
 
-        var totalCount = await _repository.CountAsync();
+        var totalCount = await _repository.CountAsync(queryParams.Search, cancellationToken);
 
         return new PagedResult<PlantResponseDto>(
             plants.Select(MapToResponseDto).ToList(),
             totalCount,
-            paginationParams.PageNumber,
-            paginationParams.PageSize
+            queryParams.PageNumber,
+            queryParams.PageSize
         );
     }
 

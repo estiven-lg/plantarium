@@ -19,12 +19,12 @@ public class FruitsController : ControllerBase
     [AllowAnonymous]
     [Produces("application/json")]
     public async Task<ActionResult<PagedResult<FruitResponseDto>>> GetPaginated(
-        [FromQuery] PaginationParams paginationParams,
+        [FromQuery] QueryParams queryParams,
         CancellationToken cancellationToken = default
     )
     {
         var pagedFruits = await _fruitService.GetPaginatedAsync(
-            paginationParams,
+            queryParams,
             cancellationToken
         );
         return Ok(pagedFruits);

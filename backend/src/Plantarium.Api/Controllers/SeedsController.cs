@@ -20,12 +20,12 @@ public class SeedsController : ControllerBase
     [AllowAnonymous]
     [Produces("application/json")]
     public async Task<ActionResult<PagedResult<SeedResponseDto>>> GetPaginated(
-        [FromQuery] PaginationParams paginationParams,
+        [FromQuery] QueryParams queryParams,
         CancellationToken cancellationToken = default
     )
     {
         var pagedSeeds = await _seedService.GetPaginatedAsync(
-            paginationParams,
+            queryParams,
             cancellationToken
         );
         return Ok(pagedSeeds);

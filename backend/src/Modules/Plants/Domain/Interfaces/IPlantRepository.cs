@@ -6,11 +6,11 @@ namespace Plantarium.Modules.Plants.Domain.Interfaces;
 public interface IPlantRepository
 {
     Task<List<Plant>> GetAllAsync();
-    Task<IEnumerable<Plant>> GetPaginatedAsync(PaginationParams paginationParams, CancellationToken cancellationToken = default);
+    Task<IEnumerable<Plant>> GetPaginatedAsync(QueryParams queryParams, CancellationToken cancellationToken = default);
     Task<Plant?> GetByIdAsync(Guid id);
     Task AddAsync(Plant plant);
     void Update(Plant plant);
     void Delete(Plant plant);
     Task SaveChangesAsync();
-    Task<int> CountAsync(CancellationToken cancellationToken = default);
+    Task<int> CountAsync(string? search = null, CancellationToken cancellationToken = default);
 }

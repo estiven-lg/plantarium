@@ -98,19 +98,19 @@ public class SeedService : ISeedService
         };
 
     public async Task<PagedResult<SeedResponseDto>> GetPaginatedAsync(
-        PaginationParams paginationParams,
+        QueryParams queryParams,
         CancellationToken cancellationToken = default
     )
     {
-        var seeds = await _seedRepository.GetPaginatedAsync(paginationParams, cancellationToken);
+        var seeds = await _seedRepository.GetPaginatedAsync(queryParams, cancellationToken);
 
-        var totalCount = await _seedRepository.CountAsync();
+        var totalCount = await _seedRepository.CountAsync(queryParams.Search, cancellationToken);
 
         return new PagedResult<SeedResponseDto>(
             seeds.Select(MapToResponseDto).ToList(),
             totalCount,
-            paginationParams.PageNumber,
-            paginationParams.PageSize
+            queryParams.PageNumber,
+            queryParams.PageSize
         );
     }
 }

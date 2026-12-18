@@ -25,16 +25,40 @@ public class FruitRepository : IFruitRepository
         return await _context.Fruits.ToListAsync();
     }
 
+    private static readonly Dictionary<string, Func<IQueryable<Fruit>, bool, IOrderedQueryable<Fruit>>> SortMappings = new()
+    {
+        ["name"] = (q, desc) => desc ? q.OrderByDescending(f => f.Name) : q.OrderBy(f => f.Name),
+        ["scientificname"] = (q, desc) => desc ? q.OrderByDescending(f => f.ScientificName) : q.OrderBy(f => f.ScientificName),
+        ["price"] = (q, desc) => desc ? q.OrderByDescending(f => f.Price) : q.OrderBy(f => f.Price),
+        ["stock"] = (q, desc) => desc ? q.OrderByDescending(f => f.Stock) : q.OrderBy(f => f.Stock),
+        ["createdat"] = (q, desc) => desc ? q.OrderByDescending(f => f.CreatedAt) : q.OrderBy(f => f.CreatedAt),
+    };
+
+    private static IQueryable<Fruit> ApplySearch(IQueryable<Fruit> query, string? search)
+    {
+        if (string.IsNullOrWhiteSpace(search))
+        {
+            return query;
+        }
+
+        var term = search.Trim().ToLower();
+        return query.Where(f =>
+            f.Name.ToLower().Contains(term) ||
+            f.ScientificName.ToLower().Contains(term) ||
+            f.Description.ToLower().Contains(term)
+        );
+    }
+
     public async Task<IEnumerable<Fruit>> GetPaginatedAsync(
-        PaginationParams paginationParams,
+        QueryParams queryParams,
         CancellationToken cancellationToken = default
     )
     {
-        return await _context
-            .Fruits.AsNoTracking()
-            .OrderBy(f => f.Id)
-            .Skip((paginationParams.PageNumber - 1) * paginationParams.PageSize)
-            .Take(paginationParams.PageSize)
+        var query = ApplySearch(_context.Fruits.AsNoTracking(), queryParams.Search);
+
+        return await query
+            .ApplySort(queryParams.Sort, SortMappings, q => q.OrderBy(f => f.Id))
+            .ApplyPagination(queryParams)
             .ToListAsync(cancellationToken);
     }
 
@@ -70,8 +94,9 @@ public class FruitRepository : IFruitRepository
         return _context.SaveChangesAsync();
     }
 
-    public async Task<int> CountAsync(CancellationToken cancellationToken = default)
+    public async Task<int> CountAsync(string? search = null, CancellationToken cancellationToken = default)
     {
-        return await _context.Fruits.CountAsync(cancellationToken);
+        return await ApplySearch(_context.Fruits.AsNoTracking(), search)
+            .CountAsync(cancellationToken);
     }
 }

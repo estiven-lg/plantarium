@@ -16,18 +16,20 @@ export class PlantsService {
   readonly hasPreviousPage = signal(false);
   readonly hasNextPage = signal(false);
 
-  getPaginated(pageNumber: number, pageSize: number): Observable<Plant[]> {
-    return this.api.getApiPlants({ PageNumber: pageNumber, PageSize: pageSize }).pipe(
-      tap((result) => {
-        this.totalCount.set(result.totalCount ?? 0);
-        this.pageNumber.set(result.pageNumber ?? pageNumber);
-        this.pageSize.set(result.pageSize ?? pageSize);
-        this.totalPages.set(result.totalPages ?? 0);
-        this.hasPreviousPage.set(result.hasPreviousPage ?? false);
-        this.hasNextPage.set(result.hasNextPage ?? false);
-      }),
-      map((result) => result.items ?? []),
-    );
+  getPaginated(pageNumber: number, pageSize: number, search: string): Observable<Plant[]> {
+    return this.api
+      .getApiPlants({ PageNumber: pageNumber, PageSize: pageSize, Search: search })
+      .pipe(
+        tap((result) => {
+          this.totalCount.set(result.totalCount ?? 0);
+          this.pageNumber.set(result.pageNumber ?? pageNumber);
+          this.pageSize.set(result.pageSize ?? pageSize);
+          this.totalPages.set(result.totalPages ?? 0);
+          this.hasPreviousPage.set(result.hasPreviousPage ?? false);
+          this.hasNextPage.set(result.hasNextPage ?? false);
+        }),
+        map((result) => result.items ?? []),
+      );
   }
 
   getAll(): Observable<Plant[]> {

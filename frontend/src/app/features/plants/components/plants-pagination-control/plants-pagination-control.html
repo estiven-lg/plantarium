@@ -5,7 +5,7 @@
     aria-label="Página anterior"
     [disabled]="!plantsService.hasPreviousPage()"
     (click)="goToPage(plantsService.pageNumber() - 1)"
-    class="border-secondary-light/40 text-secondary-light hover:bg-secondary-light/10 focus-visible:ring-primary-light dark:border-secondary-dark/40 dark:text-secondary-dark dark:hover:bg-secondary-dark/10 dark:focus-visible:ring-primary-dark flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-200 focus:outline-none focus-visible:ring-2 active:scale-90 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
+    class="border-secondary-light/40 text-secondary-light hover:bg-secondary-light/10 focus-visible:ring-primary-light dark:border-secondary-dark/40 dark:text-secondary-dark dark:hover:bg-secondary-dark/10 dark:focus-visible:ring-primary-dark flex h-6 w-6 items-center justify-center rounded-full border transition-all duration-200 focus:outline-none focus-visible:ring-2 active:scale-90 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
   >
     <lucide-icon [img]="ChevronLeft" class="h-4 w-4"></lucide-icon>
   </button>
@@ -14,7 +14,7 @@
   @for (page of pages(); track $index) {
     @if (page === '...') {
       <span
-        class="text-secondary-light dark:text-secondary-dark flex h-9 w-6 items-end justify-center pb-1.5"
+        class="text-secondary-light dark:text-secondary-dark flex h-6 w-3 items-end justify-center pb-1.5"
       >
         …
       </span>
@@ -23,7 +23,7 @@
         type="button"
         [attr.aria-current]="page === plantsService.pageNumber() ? 'page' : null"
         (click)="goToPage(page)"
-        class="focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark flex h-9 w-9 items-center justify-center rounded-full text-sm font-medium tabular-nums transition-all duration-200 focus:outline-none focus-visible:ring-2 active:scale-90"
+        class="focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark flex h-6 w-6 items-center justify-center rounded-full text-xs font-medium tabular-nums transition-all duration-200 focus:outline-none focus-visible:ring-2 active:scale-90"
         [class]="
           page === plantsService.pageNumber()
             ? 'bg-primary-light dark:bg-primary-dark scale-110 text-white shadow-md'
@@ -41,7 +41,7 @@
     aria-label="Página siguiente"
     [disabled]="!plantsService.hasNextPage()"
     (click)="goToPage(plantsService.pageNumber() + 1)"
-    class="border-secondary-light/40 text-secondary-light hover:bg-secondary-light/10 focus-visible:ring-primary-light dark:border-secondary-dark/40 dark:text-secondary-dark dark:hover:bg-secondary-dark/10 dark:focus-visible:ring-primary-dark flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-200 focus:outline-none focus-visible:ring-2 active:scale-90 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
+    class="border-secondary-light/40 text-secondary-light hover:bg-secondary-light/10 focus-visible:ring-primary-light dark:border-secondary-dark/40 dark:text-secondary-dark dark:hover:bg-secondary-dark/10 dark:focus-visible:ring-primary-dark flex h-6 w-6 items-center justify-center rounded-full border transition-all duration-200 focus:outline-none focus-visible:ring-2 active:scale-90 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
   >
     <lucide-icon [img]="ChevronRight" class="h-4 w-4"></lucide-icon>
   </button>

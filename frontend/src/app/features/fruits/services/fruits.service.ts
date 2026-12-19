@@ -16,8 +16,10 @@ export class FruitsService {
   readonly hasPreviousPage = signal(false);
   readonly hasNextPage = signal(false);
 
-  getPaginated(pageNumber: number, pageSize: number): Observable<Fruit[]> {
-    return this.api.getApiFruits({ PageNumber: pageNumber, PageSize: pageSize }).pipe(
+  getPaginated(pageNumber: number, pageSize: number, search: string): Observable<Fruit[]> {
+    return this.api
+      .getApiFruits({ PageNumber: pageNumber, PageSize: pageSize, Search: search })
+      .pipe(
       tap((result) => {
         this.totalCount.set(result.totalCount ?? 0);
         this.pageNumber.set(result.pageNumber ?? pageNumber);

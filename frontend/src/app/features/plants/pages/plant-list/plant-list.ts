@@ -22,13 +22,14 @@ export class PlantList implements OnInit {
   readonly plants = toSignal(
     this.route.queryParamMap.pipe(
       map((params) => ({
-        page: Number(params.get('page')) || 1,
-        size: Number(params.get('size')) || 10,
+        page: Math.max(1, Number(params.get('page')) || 1),
+        size: Math.max(1, Number(params.get('size')) || 10),
+        search: params.get('search')?.trim() ?? '',
       })),
-      // Evita recargar si otro query param irrelevante cambia
-      distinctUntilChanged((a, b) => a.page === b.page && a.size === b.size),
-      // Cancela la petición anterior si el usuario cambia de página rápido
-      switchMap(({ page, size }) => this.plantsService.getPaginated(page, size)),
+      distinctUntilChanged(
+        (a, b) => a.page === b.page && a.size === b.size && a.search === b.search,
+      ),
+      switchMap(({ page, size, search }) => this.plantsService.getPaginated(page, size, search)),
     ),
     { initialValue: [] },
   );

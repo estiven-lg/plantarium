@@ -1,10 +1,13 @@
 <header class="flex items-center justify-between pb-4">
-  <div class="flex justify-between w-full items-center">
+  <div class="flex w-full items-center justify-between">
     <div>
       <h2 class="text-primary text-2xl font-bold">Mis Semillas</h2>
       <p class="text-sm opacity-75">Inventario registrado en Plantarium</p>
     </div>
-    <app-seeds-pagination-control />
+    <div class="flex flex-col items-center">
+      <app-seeds-search-control placeholder="Buscar semillas..." />
+      <app-seeds-pagination-control />
+    </div>
   </div>
 
   @if (isLoggedIn()) {

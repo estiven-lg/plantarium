@@ -24,11 +24,14 @@ export class FruitList implements OnInit {
       map((params) => ({
         page: Number(params.get('page')) || 1,
         size: Number(params.get('size')) || 10,
+        search: params.get('search') ?? '',
       })),
       // Evita recargar si otro query param irrelevante cambia
-      distinctUntilChanged((a, b) => a.page === b.page && a.size === b.size),
+      distinctUntilChanged(
+        (a, b) => a.page === b.page && a.size === b.size && a.search === b.search,
+      ),
       // Cancela la petición anterior si el usuario cambia de página rápido
-      switchMap(({ page, size }) => this.fruitsService.getPaginated(page, size)),
+      switchMap(({ page, size, search }) => this.fruitsService.getPaginated(page, size, search)),
     ),
     { initialValue: [] },
   );

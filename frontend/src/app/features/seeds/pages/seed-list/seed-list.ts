@@ -18,18 +18,17 @@ export class SeedList implements OnInit {
   private readonly seedsService = inject(SeedsService);
   private route = inject(ActivatedRoute);
 
-  // 2. Estado reactivo con Signals
-  // seeds = signal<Seed[]>([]);
   readonly seeds = toSignal(
     this.route.queryParamMap.pipe(
       map((params) => ({
         page: Number(params.get('page')) || 1,
         size: Number(params.get('size')) || 10,
+        search: params.get('search') ?? '',
       })),
-      // Evita recargar si otro query param irrelevante cambia
-      distinctUntilChanged((a, b) => a.page === b.page && a.size === b.size),
-      // Cancela la petición anterior si el usuario cambia de página rápido
-      switchMap(({ page, size }) => this.seedsService.getPaginated(page, size)),
+      distinctUntilChanged(
+        (a, b) => a.page === b.page && a.size === b.size && a.search === b.search,
+      ),
+      switchMap(({ page, size, search }) => this.seedsService.getPaginated(page, size, search)),
     ),
     { initialValue: [] },
   );
@@ -38,24 +37,11 @@ export class SeedList implements OnInit {
 
   // 3. Se ejecuta automáticamente una sola vez cuando el componente se monta en pantalla
   ngOnInit(): void {
-    // this.loadSeeds();
     console.log('Componente SeedList montado');
   }
 
   private loadSeeds(): void {
     this.isLoading.set(true);
     this.errorMessage.set(null);
-
-    // this.seedsService.getAll().subscribe({
-    //   next: (data) => {
-    //     // this.seeds.set(data);
-    //     this.isLoading.set(false);
-    //   },
-    //   error: (err) => {
-    //     console.error('Error al cargar semillas:', err);
-    //     this.errorMessage.set('No se pudieron cargar las semillas.');
-    //     this.isLoading.set(false);
-    //   },
-    // });
   }
 }

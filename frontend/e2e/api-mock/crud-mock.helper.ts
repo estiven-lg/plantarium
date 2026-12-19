@@ -27,10 +27,34 @@ export async function setupCrudApiMock<T extends { id?: string }>(
           await route.fulfill({ status: 500, body: 'Internal Server Error' });
           return;
         }
+        const searchParams = new URL(request.url()).searchParams;
+        const pageNumber = Math.max(1, Number(searchParams.get('PageNumber')) || 1);
+        const pageSize = Math.max(1, Number(searchParams.get('PageSize')) || 10);
+        const search = (searchParams.get('Search') ?? '').trim().toLowerCase();
+
+        const filtered = search
+          ? items.filter((item) =>
+              JSON.stringify(item).toLowerCase().includes(search),
+            )
+          : items;
+
+        const totalCount = filtered.length;
+        const totalPages = Math.ceil(totalCount / pageSize);
+        const start = (pageNumber - 1) * pageSize;
+        const pagedItems = filtered.slice(start, start + pageSize);
+
         await route.fulfill({
           status: 200,
           contentType: 'application/json',
-          body: JSON.stringify(items),
+          body: JSON.stringify({
+            items: pagedItems,
+            totalCount,
+            pageNumber,
+            pageSize,
+            totalPages,
+            hasPreviousPage: pageNumber > 1,
+            hasNextPage: pageNumber < totalPages,
+          }),
         });
         return;
       }

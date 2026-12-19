@@ -8,15 +8,20 @@ public class ImageValidator(HttpClient httpClient) : IImageService
         CancellationToken cancellationToken = default
     )
     {
-        if (string.IsNullOrEmpty(url))
-            return; // url can be empty
+        if (string.IsNullOrWhiteSpace(url))
+            return;
 
-        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri))
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) ||
+            (uri.Scheme != Uri.UriSchemeHttp &&
+             uri.Scheme != Uri.UriSchemeHttps))
+        {
             throw new ArgumentException("Invalid URL", nameof(url));
+        }
 
         try
         {
-            using var request = new HttpRequestMessage(HttpMethod.Head, uri);
+            using var request = new HttpRequestMessage(HttpMethod.Get, uri);
+
             using var response = await httpClient.SendAsync(
                 request,
                 HttpCompletionOption.ResponseHeadersRead,
@@ -24,20 +29,35 @@ public class ImageValidator(HttpClient httpClient) : IImageService
             );
 
             if (!response.IsSuccessStatusCode)
-                throw new ArgumentException("Server image not reachable", nameof(url));
+            {
+                throw new ArgumentException(
+                    $"Image server returned {(int)response.StatusCode}",
+                    nameof(url)
+                );
+            }
 
-            // validate that is a image
             var contentType = response.Content.Headers.ContentType?.MediaType;
-            if (contentType == null || !contentType.StartsWith("image/"))
-                throw new ArgumentException("URL is not an image", nameof(url));
+
+            if (contentType is null ||
+                !contentType.StartsWith("image/", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException(
+                    "URL does not point to an image",
+                    nameof(url)
+                );
+            }
         }
         catch (ArgumentException)
         {
             throw;
         }
-        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
+        catch (HttpRequestException ex)
         {
-            throw new ArgumentException("Error occurred while validating image", nameof(url));
+            throw new ArgumentException(
+                "Error occurred while validating image",
+                nameof(url),
+                ex
+            );
         }
     }
 }

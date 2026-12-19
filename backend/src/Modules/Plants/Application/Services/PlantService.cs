@@ -1,6 +1,7 @@
 using Plantarium.Modules.Plants.Domain.Entities;
 using Plantarium.Modules.Plants.Domain.Interfaces;
 using Plantarium.Modules.Shared.Application.Interfaces;
+using Plantarium.Modules.Shared.Application.Pagination;
 
 namespace Plantarium.Modules.Plants.Application.Services;
 
@@ -50,9 +51,24 @@ public class PlantService : IPlantService
     {
         List<Plant> plants = await _repository.GetAllAsync();
 
-        return plants
-            .Select(MapToResponseDto)
-            .ToList();
+        return plants.Select(MapToResponseDto).ToList();
+    }
+
+    public async Task<PagedResult<PlantResponseDto>> GetPaginatedAsync(
+        QueryParams queryParams,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var plants = await _repository.GetPaginatedAsync(queryParams, cancellationToken);
+
+        var totalCount = await _repository.CountAsync(queryParams.Search, cancellationToken);
+
+        return new PagedResult<PlantResponseDto>(
+            plants.Select(MapToResponseDto).ToList(),
+            totalCount,
+            queryParams.PageNumber,
+            queryParams.PageSize
+        );
     }
 
     public async Task<PlantResponseDto?> GetByIdAsync(Guid id)
@@ -96,15 +112,16 @@ public class PlantService : IPlantService
         return MapToResponseDto(plant);
     }
 
-    private static PlantResponseDto MapToResponseDto(Plant plant) => new()
-    {
-        Id = plant.Id,
-        Name = plant.Name,
-        ScientificName = plant.ScientificName,
-        Description = plant.Description,
-        Price = plant.Price,
-        Stock = plant.Stock,
-        CreatedAt = plant.CreatedAt,
-        ImageUrl = plant.ImageUrl ?? string.Empty
-    };
+    private static PlantResponseDto MapToResponseDto(Plant plant) =>
+        new()
+        {
+            Id = plant.Id,
+            Name = plant.Name,
+            ScientificName = plant.ScientificName,
+            Description = plant.Description,
+            Price = plant.Price,
+            Stock = plant.Stock,
+            CreatedAt = plant.CreatedAt,
+            ImageUrl = plant.ImageUrl ?? string.Empty,
+        };
 }

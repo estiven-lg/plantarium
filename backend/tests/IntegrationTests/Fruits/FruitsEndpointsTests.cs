@@ -76,7 +76,7 @@ public class FruitsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
         var created = await CreateTestFruitAsync("Papaya");
 
         // Act
-        var response = await _client.GetAsync("/api/fruits");
+        var response = await _client.GetAsync("/api/fruits/all");
 
         // Assert
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);

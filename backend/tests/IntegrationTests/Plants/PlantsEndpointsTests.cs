@@ -72,7 +72,7 @@ public class PlantsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
         var created = await CreateTestPlantAsync("Sansevieria");
 
         // Act
-        var response = await _client.GetAsync("/api/plants");
+        var response = await _client.GetAsync("/api/plants/all");
 
         // Assert
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);

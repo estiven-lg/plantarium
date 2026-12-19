@@ -1,3 +1,4 @@
+using System.Reflection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -12,12 +13,17 @@ namespace Plantarium.Modules.Auth.Infrastructure.Persistence;
 public class AdminSeeder(
     IServiceProvider services,
     IOptions<AdminOptions> options,
-    ILogger<AdminSeeder> logger) : IHostedService
+    ILogger<AdminSeeder> logger
+) : IHostedService
 {
     public static readonly string[] Roles = ["Admin", "User"];
 
     public async Task StartAsync(CancellationToken ct)
     {
+        if (Environment.GetEnvironmentVariable("SKIP_SEEDER") == "true")
+        {
+            return;
+        }
         using var scope = services.CreateScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<AuthDbContext>();
         await dbContext.Database.MigrateAsync(ct);
@@ -40,14 +46,15 @@ public class AdminSeeder(
                 UserName = admin.Username,
                 Email = admin.Email,
                 EmailConfirmed = true,
-                DisplayName = admin.Username
+                DisplayName = admin.Username,
             };
 
             var result = await userManager.CreateAsync(user, admin.Password);
             if (!result.Succeeded)
                 throw new InvalidOperationException(
-                    "No se pudo crear el admin: " +
-                    string.Join(", ", result.Errors.Select(e => e.Description)));
+                    "No se pudo crear el admin: "
+                        + string.Join(", ", result.Errors.Select(e => e.Description))
+                );
 
             logger.LogInformation("Admin inicial creado: {Email}", admin.Email);
         }

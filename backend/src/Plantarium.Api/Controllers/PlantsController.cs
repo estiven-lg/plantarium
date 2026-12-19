@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Plantarium.Modules.Shared.Application.Pagination;
 
 [ApiController]
 [Route("api/[controller]")]
@@ -15,6 +16,21 @@ public class PlantsController : ControllerBase
     }
 
     [HttpGet]
+    [AllowAnonymous]
+    [Produces("application/json")]
+    public async Task<ActionResult<PagedResult<PlantResponseDto>>> GetPaginated(
+        [FromQuery] QueryParams queryParams,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var pagedPlants = await _plantService.GetPaginatedAsync(
+            queryParams,
+            cancellationToken
+        );
+        return Ok(pagedPlants);
+    }
+
+    [HttpGet("all")]
     [AllowAnonymous]
     [Produces("application/json")]
     public async Task<ActionResult<IEnumerable<PlantResponseDto>>> GetAll()

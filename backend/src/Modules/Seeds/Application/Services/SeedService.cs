@@ -23,7 +23,7 @@ public class SeedService : ISeedService
         CancellationToken cancellationToken = default
     )
     {
-        // await _imageService.ValidateUrlImageAsync(dto.ImageUrl, cancellationToken);
+        await _imageService.ValidateUrlImageAsync(dto.ImageUrl, cancellationToken);
 
         var seed = new Seed(dto.Name, dto.Description, dto.ImageUrl);
 

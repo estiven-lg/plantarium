@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SeedsPaginationControl } from './seeds-pagination-control';
+import { provideRouter } from '@angular/router';
 
 describe('SeedsPaginationControl', () => {
   let component: SeedsPaginationControl;
@@ -8,6 +9,7 @@ describe('SeedsPaginationControl', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [SeedsPaginationControl],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(SeedsPaginationControl);

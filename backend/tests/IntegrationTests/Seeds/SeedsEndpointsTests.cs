@@ -68,7 +68,7 @@ public class SeedsEndpointsTests : IClassFixture<PlantariumWebAppFactory>
         var created = await CreateTestSeedAsync("Semilla de Girasol");
 
         // Act
-        var response = await _client.GetAsync("/api/seeds");
+        var response = await _client.GetAsync("/api/seeds/all");
 
         // Assert
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);

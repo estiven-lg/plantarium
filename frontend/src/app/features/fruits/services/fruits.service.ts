@@ -20,16 +20,16 @@ export class FruitsService {
     return this.api
       .getApiFruits({ PageNumber: pageNumber, PageSize: pageSize, Search: search })
       .pipe(
-      tap((result) => {
-        this.totalCount.set(result.totalCount ?? 0);
-        this.pageNumber.set(result.pageNumber ?? pageNumber);
-        this.pageSize.set(result.pageSize ?? pageSize);
-        this.totalPages.set(result.totalPages ?? 0);
-        this.hasPreviousPage.set(result.hasPreviousPage ?? false);
-        this.hasNextPage.set(result.hasNextPage ?? false);
-      }),
-      map((result) => result.items ?? []),
-    );
+        tap((result) => {
+          this.totalCount.set(result.totalCount ?? 0);
+          this.pageNumber.set(result.pageNumber ?? pageNumber);
+          this.pageSize.set(result.pageSize ?? pageSize);
+          this.totalPages.set(result.totalPages ?? 0);
+          this.hasPreviousPage.set(result.hasPreviousPage ?? false);
+          this.hasNextPage.set(result.hasNextPage ?? false);
+        }),
+        map((result) => result.items ?? []),
+      );
   }
 
   getAll(): Observable<Fruit[]> {

@@ -1,23 +1,15 @@
 <div class="group relative flex items-center">
-
   <lucide-icon
     [img]="Search"
-    class="pointer-events-none absolute left-3 h-4 w-4 transition-colors duration-200
-           text-secondary-light/60 group-focus-within:text-primary-light
-           dark:text-secondary-dark/60 dark:group-focus-within:text-primary-dark">
+    class="text-secondary-light/60 group-focus-within:text-primary-light dark:text-secondary-dark/60 dark:group-focus-within:text-primary-dark pointer-events-none absolute left-3 h-4 w-4 transition-colors duration-200"
+  >
   </lucide-icon>
 
   <input
     type="text"
     [formControl]="searchControl"
     [placeholder]="placeholder()"
-    class="w-full rounded-full border py-1 pl-12 pr-10 text-sm shadow-sm transition-all duration-200
-           border-secondary-light/40 bg-white text-gray-800 placeholder:text-secondary-light/50
-           hover:border-secondary-light/70
-           focus:border-primary-light focus:outline-none focus:ring-4 focus:ring-primary-light/15
-           dark:border-secondary-dark/40 dark:bg-transparent dark:text-gray-100
-           dark:placeholder:text-secondary-dark/50 dark:hover:border-secondary-dark/70
-           dark:focus:border-primary-dark dark:focus:ring-primary-dark/20"
+    class="border-secondary-light/40 placeholder:text-secondary-light/50 hover:border-secondary-light/70 focus:border-primary-light focus:ring-primary-light/15 dark:border-secondary-dark/40 dark:placeholder:text-secondary-dark/50 dark:hover:border-secondary-dark/70 dark:focus:border-primary-dark dark:focus:ring-primary-dark/20 w-full rounded-full border bg-white py-1 pr-10 pl-12 text-sm text-gray-800 shadow-sm transition-all duration-200 focus:ring-4 focus:outline-none dark:bg-transparent dark:text-gray-100"
   />
 
   @if (searchControl.value) {
@@ -25,12 +17,8 @@
       type="button"
       (click)="clear()"
       aria-label="Limpiar búsqueda"
-      class="absolute right-2.5 flex h-6 w-6 items-center justify-center rounded-full
-             transition-all duration-200 active:scale-90
-             bg-secondary-light/10 text-secondary-light hover:bg-secondary-light/20
-             focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light
-             dark:bg-secondary-dark/10 dark:text-secondary-dark dark:hover:bg-secondary-dark/20
-             dark:focus-visible:ring-primary-dark">
+      class="bg-secondary-light/10 text-secondary-light hover:bg-secondary-light/20 focus-visible:ring-primary-light dark:bg-secondary-dark/10 dark:text-secondary-dark dark:hover:bg-secondary-dark/20 dark:focus-visible:ring-primary-dark absolute right-2.5 flex h-6 w-6 items-center justify-center rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 active:scale-90"
+    >
       <lucide-icon [img]="X" class="h-3.5 w-3.5"></lucide-icon>
     </button>
   }

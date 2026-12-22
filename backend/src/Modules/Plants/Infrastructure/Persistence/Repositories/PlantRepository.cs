@@ -30,6 +30,22 @@ public class PlantRepository : IPlantRepository
         return _context.Plants.ToListAsync();
     }
 
+    public async Task<IEnumerable<Plant>> GetAllSlimAsync(
+        string? search = null,
+        int? limit = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var query = ApplySearch(_context.Plants.AsNoTracking(), search);
+
+        if (limit is > 0)
+        {
+            query = query.Take(limit.Value);
+        }
+
+        return await query.ToListAsync(cancellationToken);
+    }
+
     private static readonly Dictionary<
         string,
         Func<IQueryable<Plant>, bool, IOrderedQueryable<Plant>>

@@ -7,6 +7,7 @@ public interface ISeedRepository
 {
     Task<Seed?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
     Task<IEnumerable<Seed>> GetAllAsync(CancellationToken cancellationToken = default);
+    Task<IEnumerable<Seed>> GetAllSlimAsync(string? search = null, int? limit = null, CancellationToken cancellationToken = default);
     Task<IEnumerable<Seed>> GetPaginatedAsync(QueryParams queryParams, CancellationToken cancellationToken = default);
     Task AddAsync(Seed seed, CancellationToken cancellationToken = default);
     Task UpdateAsync(Seed seed, CancellationToken cancellationToken = default);

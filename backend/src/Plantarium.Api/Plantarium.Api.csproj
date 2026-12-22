@@ -18,6 +18,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.5.0" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.3.1" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="9.0.21" />
@@ -35,5 +36,6 @@
     <ProjectReference Include="..\Modules\Seeds\Plantarium.Modules.Seeds.csproj" />
     <ProjectReference Include="..\Modules\Shared\Plantarium.Modules.Shared.csproj" />
     <ProjectReference Include="..\Modules\Auth\Plantarium.Modules.Auth.csproj" />
+    <ProjectReference Include="..\Plantarium.Mcp\Plantarium.Mcp.csproj" />
   </ItemGroup>
 </Project>

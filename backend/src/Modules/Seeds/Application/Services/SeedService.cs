@@ -53,6 +53,21 @@ public class SeedService : ISeedService
         return seeds.Select(MapToResponseDto);
     }
 
+    public async Task<IEnumerable<SeedSlimDto>> GetAllSlimAsync(
+        string? search = null,
+        int? limit = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var seeds = await _seedRepository.GetAllSlimAsync(search, limit, cancellationToken);
+
+        return seeds.Select(s => new SeedSlimDto
+        {
+            Id = s.Id,
+            Name = s.Name,
+        });
+    }
+
     public async Task<SeedResponseDto?> GetByIdAsync(
         Guid id,
         CancellationToken cancellationToken = default

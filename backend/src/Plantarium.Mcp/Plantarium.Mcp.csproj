@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol" Version="2.5.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Modules\Seeds\Plantarium.Modules.Seeds.csproj" />
+    <ProjectReference Include="..\Modules\Plants\Plantarium.Modules.Plants.csproj" />
+    <ProjectReference Include="..\Modules\Fruits\Plantarium.Modules.Fruits.csproj" />
+  </ItemGroup>
+
+</Project>

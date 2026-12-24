@@ -16,10 +16,15 @@ public class SeedsTools
         _seedService = seedService;
     }
 
-    [McpServerTool, Description("create a new seed")]
+    [
+        McpServerTool,
+        Description(
+            "Create or add a new seed to the database. Use this when the user asks to add, create, or register a seed."
+        )
+    ]
     public async Task<SeedResponseDto> CreateSeed(
-        [Description("The name of the seed")] string name,
-        [Description("The description of the seed")] string description
+        [Description("The name of the seed, e.g. girasol")] string name,
+        [Description("A short description of the seed. Optional.")] string description = ""
     )
     {
         return await _seedService.CreateAsync(

@@ -15,14 +15,19 @@ public class FruitsTools
         _fruitService = fruitService;
     }
 
-    [McpServerTool, Description("create a new fruit")]
+    [
+        McpServerTool,
+        Description(
+            "Create or add a new fruit to the database. Use this when the user asks to add, create, or register a fruit."
+        )
+    ]
     public async Task<FruitResponseDto> CreateFruit(
-        [Description("The name of the fruit")] string name,
-        [Description("The scientific name of the fruit")] string scientificName,
-        [Description("The description of the fruit")] string description,
-        [Description("The price of the fruit")] decimal price = 0,
-        [Description("The stock of the fruit")] int stock = 0,
-        [Description("Optional image URL of the fruit")] string imageUrl = ""
+        [Description("The name of the fruit, e.g. pera")] string name,
+        [Description("The scientific name of the fruit. Optional.")] string scientificName = "",
+        [Description("A short description of the fruit. Optional.")] string description = "",
+        [Description("The price of the fruit. Optional.")] decimal price = 0,
+        [Description("The stock of the fruit. Optional.")] int stock = 0,
+        [Description("Optional image URL of the fruit.")] string imageUrl = ""
     )
     {
         return await _fruitService.CreateAsync(

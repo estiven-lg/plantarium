@@ -14,13 +14,18 @@ public class PlantsTools
         _plantService = plantService;
     }
 
-    [McpServerTool, Description("create a new plant")]
+    [
+        McpServerTool,
+        Description(
+            "Create or add a new plant to the database. Use this when the user asks to add, create, or register a plant."
+        )
+    ]
     public async Task<PlantResponseDto> CreatePlant(
-        [Description("The name of the plant")] string name,
-        [Description("The scientific name of the plant")] string scientificName,
-        [Description("The description of the plant")] string description,
-        [Description("The price of the plant")] decimal price = 0,
-        [Description("Optional image URL of the plant")] string imageUrl = ""
+        [Description("The name of the plant, e.g. monstera")] string name,
+        [Description("The scientific name of the plant. Optional.")] string scientificName = "",
+        [Description("A short description of the plant. Optional.")] string description = "",
+        [Description("The price of the plant. Optional.")] decimal price = 0,
+        [Description("Optional image URL of the plant.")] string imageUrl = ""
     )
     {
         return await _plantService.CreateAsync(

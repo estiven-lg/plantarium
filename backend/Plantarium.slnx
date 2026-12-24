@@ -1,7 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Plantarium.Api/Plantarium.Api.csproj" />
-    <Project Path="src/Plantarium.Chat/Plantarium.Chat.csproj" />
+    <!-- <Project Path="src/Plantarium.Chat/Plantarium.Chat.csproj" /> -->
   </Folder>
   <Folder Name="/src/Modules/" />
   <Folder Name="/src/Modules/Fruits/">

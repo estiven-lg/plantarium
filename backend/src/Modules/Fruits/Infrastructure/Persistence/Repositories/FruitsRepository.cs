@@ -25,6 +25,22 @@ public class FruitRepository : IFruitRepository
         return await _context.Fruits.ToListAsync();
     }
 
+    public async Task<IEnumerable<Fruit>> GetAllSlimAsync(
+        string? search = null,
+        int? limit = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var query = ApplySearch(_context.Fruits.AsNoTracking(), search);
+
+        if (limit is > 0)
+        {
+            query = query.Take(limit.Value);
+        }
+
+        return await query.ToListAsync(cancellationToken);
+    }
+
     private static readonly Dictionary<string, Func<IQueryable<Fruit>, bool, IOrderedQueryable<Fruit>>> SortMappings = new()
     {
         ["name"] = (q, desc) => desc ? q.OrderByDescending(f => f.Name) : q.OrderBy(f => f.Name),

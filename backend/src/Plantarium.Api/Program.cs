@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
 using Plantarium.Api.Middleware;
+using Plantarium.Mcp.Tools;
 using Plantarium.Modules.Auth.Extensions;
 using Plantarium.Modules.Auth.Infrastructure.Persistence;
 using Plantarium.Modules.Fruits.Extensions;
@@ -88,6 +89,12 @@ builder
         tags: new[] { "db" }
     );
 
+// MCP
+builder
+    .Services.AddMcpServer()
+    .WithHttpTransport(o => o.Stateless = true)
+    .WithToolsFromAssembly(typeof(SeedsTools).Assembly);
+
 var app = builder.Build();
 
 // HTTP Pipeline
@@ -112,6 +119,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapMcp("/mcp");
 
 app.Run();
 

@@ -24,6 +24,22 @@ public class SeedsRepository : ISeedRepository
         return await _context.Seeds.ToListAsync(cancellationToken);
     }
 
+    public async Task<IEnumerable<Seed>> GetAllSlimAsync(
+        string? search = null,
+        int? limit = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var query = ApplySearch(_context.Seeds.AsNoTracking(), search);
+
+        if (limit is > 0)
+        {
+            query = query.Take(limit.Value);
+        }
+
+        return await query.ToListAsync(cancellationToken);
+    }
+
     public async Task AddAsync(Seed seed, CancellationToken cancellationToken = default)
     {
         await _context.Seeds.AddAsync(seed, cancellationToken);

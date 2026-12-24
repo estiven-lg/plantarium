@@ -1,3 +1,4 @@
+using Plantarium.Modules.Fruits.Application.DTOs;
 using Plantarium.Modules.Fruits.Application.Interfaces;
 using Plantarium.Modules.Fruits.Domain.Entities;
 using Plantarium.Modules.Fruits.Domain.Interfaces;
@@ -59,6 +60,21 @@ public class FruitService : IFruitService
     {
         var fruits = await _repository.GetAllAsync();
         return fruits.Select(MapToResponseDto).ToList();
+    }
+
+    public async Task<IEnumerable<FruitSlimDto>> GetAllSlimAsync(
+        string? search = null,
+        int? limit = null,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var fruits = await _repository.GetAllSlimAsync(search, limit, cancellationToken);
+
+        return fruits.Select(f => new FruitSlimDto
+        {
+            Id = f.Id,
+            Name = f.Name,
+        });
     }
 
     public async Task<PagedResult<FruitResponseDto>> GetPaginatedAsync(

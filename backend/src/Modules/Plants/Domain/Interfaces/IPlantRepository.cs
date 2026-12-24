@@ -6,6 +6,7 @@ namespace Plantarium.Modules.Plants.Domain.Interfaces;
 public interface IPlantRepository
 {
     Task<List<Plant>> GetAllAsync();
+    Task<IEnumerable<Plant>> GetAllSlimAsync(string? search = null, int? limit = null, CancellationToken cancellationToken = default);
     Task<IEnumerable<Plant>> GetPaginatedAsync(QueryParams queryParams, CancellationToken cancellationToken = default);
     Task<Plant?> GetByIdAsync(Guid id);
     Task AddAsync(Plant plant);

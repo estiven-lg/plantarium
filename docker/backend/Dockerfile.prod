@@ -7,6 +7,7 @@ ENV PATH="$PATH:/root/.dotnet/tools"
 
 COPY backend/Plantarium.slnx ./backend/
 COPY backend/src/Plantarium.Api/Plantarium.Api.csproj ./backend/src/Plantarium.Api/
+COPY backend/src/Plantarium.Mcp/Plantarium.Mcp.csproj ./backend/src/Plantarium.Mcp/
 COPY backend/src/Modules/Seeds/Plantarium.Modules.Seeds.csproj ./backend/src/Modules/Seeds/
 COPY backend/src/Modules/Fruits/Plantarium.Modules.Fruits.csproj ./backend/src/Modules/Fruits/
 COPY backend/src/Modules/Plants/Plantarium.Modules.Plants.csproj ./backend/src/Modules/Plants/

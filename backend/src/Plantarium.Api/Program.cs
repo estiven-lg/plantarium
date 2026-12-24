@@ -119,6 +119,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapMcp("api/mcp");
 app.MapMcp("/mcp");
 
 app.Run();
